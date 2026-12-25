@@ -82,6 +82,20 @@ export const products: Product[] = [
     year: "2026",
   },
   {
+    name: "Kinetiq",
+    tagline: "Every rep counted. Every session synced.",
+    description:
+      "A workout app for gym members and their trainers. Prop up your phone and the camera recognises the exercise, counts the reps and logs each set — all on the device, no video uploaded. Trainers run bookings, plans and rounds of paid sessions; a WHOOP or Apple Watch adds heart rate and strain.",
+    kicker: "fitness web app · in development",
+    icon: "/products/kinetiq.svg",
+    brand: "#5be38c",
+    tags: ["React", "TypeScript", "Rust", "SQLite", "MediaPipe", "PWA"],
+    inProgress: true,
+    progressNote: "The web app comes first. iOS and Android are next.",
+    links: [{ label: "Open the app", href: "https://kinetiq.fly.dev" }],
+    year: "2026",
+  },
+  {
     name: "Sightglass",
     tagline: "See where your attention goes.",
     description:

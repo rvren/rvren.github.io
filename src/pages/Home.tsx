@@ -178,7 +178,8 @@ export default function Home() {
               At Rafay Systems · since 2021
             </Kicker>
             <p className="mt-2 font-display text-xl font-light tracking-tight sm:text-2xl">
-              The day job: I own the frontend of the GPU PaaS console.
+              The day job: I lead the team building Rafay’s AI infrastructure
+              and LLM products.
             </p>
           </div>
           <p className="text-sm text-muted-foreground sm:max-w-[16rem] sm:text-right">

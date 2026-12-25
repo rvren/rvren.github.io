@@ -77,7 +77,7 @@ export default function Home() {
                   data-testid={`shelf-${item.name.toLowerCase()}-tab`}
                   onClick={() => setActive(i)}
                   style={brandStyle(item)}
-                  className="group flex w-[4.75rem] shrink-0 flex-col items-center gap-2 sm:w-20"
+                  className="group flex w-[4.75rem] shrink-0 flex-col items-center gap-2 sm:w-20 [&:last-child:nth-child(3n+1)]:col-start-2"
                 >
                   <motion.span
                     whileHover={reduce ? undefined : { y: -8, scale: 1.12 }}

@@ -45,6 +45,7 @@ const PRODUCTS = {
   Windtunnel: ["windtunnel"],
   Apogee: ["apogee"],
   plinth: ["plinth"],
+  Kinetiq: ["kinetiq"],
   // The Sightglass app's source lives in history-lens; getsightglass is its site.
   Sightglass: ["history-lens", "getsightglass"],
   BuildBoard: ["buildboard"],

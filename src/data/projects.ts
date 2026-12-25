@@ -48,7 +48,7 @@ export const products: Product[] = [
     name: "plinth",
     tagline: "From how your product is used to a change you can merge.",
     description:
-      "One workflow for a software vendor: it maps how the application is built, measures how it is used without holding any one user's behaviour, proposes changes in the vendor's own components, and ships an approved change as a staged rollout or a gated pull request.",
+      "One workflow for a software vendor: it maps how the application is built, measures how it is used without recording what anyone types, proposes changes in the vendor's own components, and ships an approved change as a staged rollout or a gated pull request.",
     kicker: "developer platform · private beta",
     icon: "/products/plinth.svg",
     brand: "#a78bfa",
@@ -99,7 +99,7 @@ export const products: Product[] = [
     name: "Sightglass",
     tagline: "See where your attention goes.",
     description:
-      "A local-first macOS app that puts a focus timer and your own browsing, app and calendar history in one place — ten screens, every number computed on your machine. No account, no telemetry, nothing uploaded.",
+      "A local-first macOS app that puts a focus timer and your own browsing, app and calendar history in one place. Every score, map and trend is computed on your machine, from a database you own, with no account.",
     kicker: "macos app · shipping",
     icon: "/sightglass-icon.svg",
     brand: "#8f7bf7",

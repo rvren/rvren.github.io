@@ -1,4 +1,5 @@
 import activity from "@/data/activity.json";
+import type { Product } from "@/data/projects";
 
 type Entry = { weekly: number[]; lastCommit: string | null };
 
@@ -43,6 +44,36 @@ export function LiveDot({ tone = "live" }: { tone?: "live" | "progress" }) {
   );
 }
 
+function BuildingNow() {
+  return (
+    <p className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:animate-none" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+      </span>
+      Building now
+    </p>
+  );
+}
+
+function InProgress() {
+  return (
+    <p className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700 dark:text-amber-300">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-70 motion-reduce:animate-none" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
+      </span>
+      In progress
+    </p>
+  );
+}
+
+/** The status on its own, by the same rules as the strips below. */
+export function StatusPill({ product }: { product: Product }) {
+  if (activityFor(product.name)) return <BuildingNow />;
+  return product.inProgress ? <InProgress /> : null;
+}
+
 /** "Building now" line plus a 12-week commit chart, for an active product. */
 export function ActivityStrip({ name }: { name: string }) {
   const a = activityFor(name);
@@ -59,13 +90,7 @@ export function ActivityStrip({ name }: { name: string }) {
       className="mt-7 flex flex-wrap items-end gap-x-6 gap-y-4 border-t border-border pt-5"
     >
       <div>
-        <p className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Building now
-        </p>
+        <BuildingNow />
         <p className="mt-2 text-xs text-muted-foreground">
           <span className="text-foreground/90">
             {a.lastFourWeeks.toLocaleString()} commits
@@ -108,13 +133,7 @@ export function InProgressStrip({
       data-testid={`in-progress-${name.toLowerCase()}`}
       className="mt-7 border-t border-border pt-5"
     >
-      <p className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-70 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
-        </span>
-        In progress
-      </p>
+      <InProgress />
       <p className="mt-2 text-xs text-muted-foreground">{note}</p>
     </div>
   );

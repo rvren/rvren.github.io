@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { FlowField } from "@/components/FlowField";
 import {
   activityFor,
@@ -21,6 +23,7 @@ import {
   StackList,
   Tags,
 } from "@/components/home/parts";
+import { appDetails } from "@/data/apps";
 import { products } from "@/data/projects";
 import { highlights, intro, profile } from "@/data/resume";
 import { cn } from "@/lib/utils";
@@ -146,8 +149,18 @@ export default function Home() {
                   <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
                     {p.description}
                   </p>
-                  <div className="mt-7">
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <ProductActions product={p} />
+                    {appDetails[p.name] && (
+                      <Link
+                        to={`/apps#${appDetails[p.name].slug}`}
+                        data-testid="shelf-details"
+                        className="group/more inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        Screens and details
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/more:translate-x-0.5" />
+                      </Link>
+                    )}
                   </div>
                 </div>
                 <div className="relative flex flex-col items-start gap-5 md:items-end">

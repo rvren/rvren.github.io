@@ -4,7 +4,7 @@ Personal site of **Renjith Rajendran Viswalekshmi** — Frontend Engineering Lea
 Built with React + Vite + TypeScript, Tailwind, and framer-motion. Served at the
 root user-site URL **https://rvren.github.io**.
 
-Includes a standalone product page for **Sightglass** (`/sightglass`) and links to the
+Includes a page with every app in detail (`/apps`), a standalone product page for **Sightglass** (`/sightglass`) and links to the
 live **BuildBoard** app.
 
 ## Development

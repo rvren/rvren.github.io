@@ -28,7 +28,7 @@ export function Nav() {
       <div
         className={cn(
           "mx-auto flex items-center justify-between gap-4 px-4 py-5 sm:px-6",
-          onApps ? "max-w-6xl" : "max-w-5xl",
+          onApps ? "max-w-[90rem] lg:px-12" : "max-w-5xl",
         )}
       >
         <Link

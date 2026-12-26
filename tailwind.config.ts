@@ -53,6 +53,13 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      // Named, because an arbitrary duration-[460ms] is ambiguous with tailwindcss-animate and is dropped.
+      transitionDuration: {
+        glide: "460ms",
+      },
+      transitionTimingFunction: {
+        glide: "cubic-bezier(0.32, 0.72, 0, 1)",
+      },
       keyframes: {
         "fade-up": {
           from: { opacity: "0", transform: "translateY(12px)" },

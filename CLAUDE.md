@@ -8,8 +8,8 @@ Personal site for Renjith Rajendran Viswalekshmi, served at the root user-site U
   framer-motion, react-router-dom.
 - Fonts: **Sora** (display — name/titles, `font-display`), **Inter** (body/sans),
   **Geist Mono** (meta labels/dates). All self-hosted via `@fontsource*` (no CDN).
-- Routes: `/` (Home, résumé-driven), `/apps` (every product in detail, with screens; each has
-  an anchor such as `/apps#kinetiq`) and `/sightglass` (standalone product page for the
+- Routes: `/` (Home, résumé-driven), `/apps` (every product in detail, one at a time;
+  the address picks it, as in `/apps#kinetiq`) and `/sightglass` (standalone product page for the
   Sightglass desktop app). `/cadence` 301s to `/sightglass` — the page was shared at the
   old URL before the app was renamed, so that path has to keep resolving.
 - Downloads come from `github.com/rvren/cadence-releases`. That repo name is **frozen**:
@@ -47,6 +47,8 @@ the app changes, update that file — do not edit counts inline in the page.
 - The detail on `/apps` (problems solved, highlights, facts, screens) lives in
   `src/data/apps.ts`, keyed by the product's name and stamped with the commit it was read
   at. A product without an entry there stays on the home shelf and off `/apps`.
+  Its `look` holds the product's colours on that page; check a new set for 4.5:1 contrast.
+  `appOrder` in the same file sets the order.
 - Screens are real captures of the app filled with sample data, never of anyone's own data,
   and the page says so under each app (`shotNote`). They live in `public/apps/<slug>/` as
   WebP: `name.webp` at 2400 px wide (16:10) and `name-sm.webp` at half that; phone screens

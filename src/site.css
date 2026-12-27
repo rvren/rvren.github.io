@@ -1,0 +1,587 @@
+/*
+ * The portfolio's own look: white porcelain and clear glass by day, charcoal and
+ * dark glass by night. Everything is scoped to .site, because /sightglass is a
+ * separate product page with its own type and colours.
+ */
+.site {
+  --background: 210 12% 93.3%;
+  --foreground: 210 14% 5.5%;
+  --card: 210 14% 97.3%;
+  --card-foreground: 210 14% 5.5%;
+  --secondary: 210 11% 88.5%;
+  --secondary-foreground: 210 14% 12%;
+  --muted: 210 11% 88.5%;
+  --muted-foreground: 208 9% 34%;
+  --border: 210 10% 84%;
+  --ring: 210 14% 5.5%;
+
+  /* The porcelain, and the light on it. */
+  --body: linear-gradient(150deg, #fff, #e3e7ea);
+  --light: rgb(255 255 255 / 0.95);
+  --shade: rgb(38 50 66 / 0.22);
+  --edge: 0 1px 2px rgb(38 50 66 / 0.14), inset 0 1px 1px #fff, inset 0 -1px 1px rgb(38 50 66 / 0.08);
+  /* The seat the glass sits in, the glass, and what shines on it. */
+  --seat: linear-gradient(150deg, #b9c1c8, #f2f4f5 46%, #fff);
+  --pane: linear-gradient(180deg, #e9edf0, #fbfcfc);
+  --gloss: linear-gradient(156deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.06) 36%, transparent 48%);
+  --well: rgb(38 50 66 / 0.34);
+  --rim: rgb(38 50 66 / 0.08);
+
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: normal;
+  letter-spacing: -0.005em;
+}
+
+.dark .site {
+  --background: 216 14% 7%;
+  --foreground: 216 15% 93.5%;
+  --card: 216 12% 10.5%;
+  --card-foreground: 216 15% 93.5%;
+  --secondary: 216 11% 15%;
+  --secondary-foreground: 216 12% 86%;
+  --muted: 216 11% 15%;
+  --muted-foreground: 212 10% 65%;
+  --border: 216 10% 18%;
+  --ring: 216 15% 93.5%;
+
+  --body: linear-gradient(150deg, #2d3239, #14171b);
+  --light: rgb(255 255 255 / 0.055);
+  --shade: rgb(0 0 0 / 0.62);
+  --edge: 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 1px rgb(255 255 255 / 0.13), inset 0 -1px 1px rgb(0 0 0 / 0.4);
+  --seat: linear-gradient(150deg, #050607, #1c2025 46%, #3a4048);
+  --pane: linear-gradient(180deg, #0a0c0f, #171b20);
+  --gloss: linear-gradient(156deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.02) 34%, transparent 46%);
+  --well: rgb(0 0 0 / 0.75);
+  --rim: rgb(255 255 255 / 0.05);
+}
+
+html:has(.site) body {
+  background: hsl(210 12% 93.3%);
+}
+html.dark:has(.site) body {
+  background: hsl(216 14% 7%);
+}
+
+.site ::selection {
+  background: hsl(var(--foreground) / 0.14);
+}
+.site :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 4px;
+}
+
+/* ---- porcelain and glass ------------------------------------------------- */
+
+/*
+ * --s is the size. How high it stands, for the shadow, and how far in the glass sits
+ * both follow from it; a large one sets --stand and --rim-width itself.
+ */
+.lens {
+  --drop: var(--stand, var(--s));
+  --seat-at: var(--rim-width, calc(var(--s) * 0.105));
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--body);
+  /* --lx and --ly are where the light comes from; the home page moves them with the pointer. */
+  box-shadow:
+    calc(var(--lx, -0.6) * var(--drop) * 0.1) calc(var(--ly, -0.8) * var(--drop) * 0.1) calc(var(--drop) * 0.16) var(--light),
+    calc(var(--lx, -0.6) * var(--drop) * -0.13) calc(var(--ly, -0.8) * var(--drop) * -0.17) calc(var(--drop) * 0.24) var(--shade),
+    var(--edge);
+}
+.lens::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seat-at) - max(1.5px, var(--drop) * 0.014));
+  border-radius: 50%;
+  background: var(--seat);
+}
+.pane {
+  position: absolute;
+  inset: var(--seat-at);
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(84% 62% at 50% 112%, var(--glow, transparent), transparent 74%), var(--pane);
+}
+.pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--gloss);
+  box-shadow:
+    inset 0 calc(var(--drop) * 0.025) calc(var(--drop) * 0.07) var(--well),
+    inset 0 0 0 1px var(--rim);
+}
+
+/* A mark takes the app's deep colour by day and its light one by night. */
+.mark {
+  color: var(--ink);
+}
+.dark .mark {
+  color: var(--glow);
+}
+.pane > .mark,
+.pane > .peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.4s;
+}
+.pane > .peek {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.app > .lens {
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1.1);
+}
+.app:active > .lens {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .app:hover > .lens {
+    transform: translateY(-6px);
+  }
+  .app:hover .peek[data-ready] {
+    opacity: 1;
+  }
+  .app:hover .peek[data-ready] ~ .mark {
+    opacity: 0;
+  }
+}
+.app:focus-visible > .lens {
+  transform: translateY(-6px);
+}
+
+/* ---- the glass that holds every app --------------------------------------- */
+
+.field {
+  touch-action: none;
+  user-select: none;
+}
+.field .spot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  outline: none;
+  transition: opacity 0.3s;
+}
+.field .faded {
+  opacity: 0.14;
+}
+/* --d is the size it is seen at. */
+.field .dot {
+  position: absolute;
+  left: calc(var(--d, 0px) / -2);
+  top: calc(var(--d, 0px) / -2);
+  width: var(--d, 0px);
+  height: var(--d, 0px);
+  border-radius: 50%;
+}
+.field .dot::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: hsl(var(--card));
+  box-shadow: 0 8px 22px -8px var(--shade), 0 0 0 1px var(--rim);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.field [data-near] .dot::before,
+.field :focus-visible .dot::before {
+  opacity: 1;
+}
+.field :focus-visible .dot {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+.field .mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.field .name {
+  position: absolute;
+  top: calc(var(--d, 0px) / 2 - 0.1rem);
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: var(--named, 0);
+}
+.field [data-near] .name,
+.field :focus-visible .name {
+  opacity: 1;
+}
+
+/* ---- an app's screens ----------------------------------------------------- */
+
+.panel {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--ground);
+  animation: iris 0.95s cubic-bezier(0.25, 0.7, 0.1, 1) backwards;
+}
+@keyframes iris {
+  from {
+    clip-path: circle(6% at 50% 50%);
+  }
+  to {
+    clip-path: circle(76% at 50% 50%);
+  }
+}
+/* The panel's inside, drawn once here and once more, larger, in the loupe. */
+.stage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin: 1.1rem;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+.layer[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@starting-style {
+  .layer[data-on] {
+    opacity: 0;
+  }
+}
+.shot-window {
+  border-radius: min(1.6cqw, 0.9rem);
+  background: #0b0c0e;
+  box-shadow: 0 2.6rem 4.5rem -2.4rem rgb(4 8 14 / 0.6);
+}
+.shot-phones {
+  justify-content: center;
+}
+.shot-phone {
+  aspect-ratio: 390 / 836;
+  border: 1.3cqh solid #0a0c0f;
+  border-radius: 7cqh;
+  background: #0a0c0f;
+  box-shadow: 0 2.4rem 4.2rem -2rem rgb(4 8 14 / 0.7);
+}
+.thumb {
+  aspect-ratio: 16 / 10;
+  container-type: size;
+  background: var(--ground);
+}
+.thumb .shot-window {
+  border-radius: 0;
+  box-shadow: none;
+}
+.thumb .shot-phones {
+  padding-top: 9cqh;
+}
+.thumb .shot-phone {
+  box-shadow: none;
+}
+@media (min-width: 640px) {
+  .stage {
+    margin: 2.5rem 3.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .stage {
+    margin: 3.25rem 5rem;
+  }
+}
+/* On a phone, an app that is itself on phones gets a taller panel, and its screens scroll. */
+@media (max-width: 639px) {
+  .tall .stage {
+    aspect-ratio: 5 / 6;
+    margin: 1.25rem 0;
+  }
+  .tall .layer .shot-phones {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 1.1rem;
+    scrollbar-width: none;
+  }
+  .tall .layer > span:not(.shot-phones) {
+    padding: 0 1.1rem;
+  }
+  .tall .shot-phone {
+    border-width: 0.3rem;
+    border-radius: 1.6rem;
+  }
+}
+
+/* --gx and --gy are where the pointer is on the panel, --pw and --ph its size. */
+.loupe {
+  --across: 15.5rem;
+  --close: 2;
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--gx) - var(--across) / 2);
+  top: calc(var(--gy) - var(--across) / 2);
+  width: var(--across);
+  height: var(--across);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.1);
+}
+.loupe > .lens {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 2.1rem 3.6rem -0.8rem rgb(4 8 14 / 0.6), 0 4px 12px rgb(4 8 14 / 0.24), var(--edge);
+}
+.loupe-pane {
+  position: absolute;
+  inset: 1rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ground);
+}
+.loupe-pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(156deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.02) 30%, transparent 42%);
+  box-shadow: inset 0 5px 18px rgb(4 8 14 / 0.5), inset 0 0 0 1px rgb(4 8 14 / 0.25);
+}
+.loupe-view {
+  position: absolute;
+  left: calc(var(--across) / 2 - 1rem - var(--gx) * var(--close));
+  top: calc(var(--across) / 2 - 1rem - var(--gy) * var(--close));
+  width: var(--pw);
+  height: var(--ph);
+  /* A block formatting context, so that the margins of .stage stay inside as they do in the panel. */
+  display: flow-root;
+  transform: scale(var(--close));
+  transform-origin: 0 0;
+}
+@media (hover: hover) {
+  .panel:hover {
+    cursor: none;
+  }
+  .panel:hover .loupe {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- small movements ------------------------------------------------------ */
+
+.site {
+  --glide: cubic-bezier(0.3, 0.75, 0.15, 1);
+}
+
+/* Not scrolled to yet (lib/motion.ts). */
+@media screen {
+  .site [data-waiting] {
+    opacity: 0;
+  }
+}
+
+/* What can be pressed gives a little. */
+.press {
+  transition-property: color, background-color, border-color, opacity, scale;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--glide);
+}
+.press:active {
+  scale: 0.95;
+}
+
+/* An arrow leans the way it goes, and a line is drawn under a link. */
+.site svg[data-go] {
+  transition: translate 0.4s var(--glide);
+}
+.drawn {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 0.45s var(--glide);
+}
+@media (hover: hover) {
+  :hover > svg[data-go="left"] {
+    translate: -3px 0;
+  }
+  :hover > svg[data-go="right"] {
+    translate: 3px 0;
+  }
+  :hover > svg[data-go="out"] {
+    translate: 2px -2px;
+  }
+  :hover > svg[data-go="down"] {
+    translate: 0 2px;
+  }
+  a:hover > .drawn {
+    background-size: 100% 1px;
+  }
+  .group:hover > .thumb img {
+    scale: 1.04;
+  }
+  .lit:hover::before {
+    opacity: 1;
+  }
+  .role summary:hover::before {
+    transform: none;
+  }
+}
+.thumb img {
+  transition: scale 0.7s var(--glide);
+}
+.turned {
+  animation: turned 0.6s var(--glide);
+}
+@keyframes turned {
+  from {
+    rotate: -100deg;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+/* A row of the résumé: the line above it is drawn, and the plus turns to a cross. */
+.role summary {
+  position: relative;
+}
+.role summary::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: hsl(var(--foreground));
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 0.6s var(--glide);
+}
+.role[data-on] summary::before {
+  transform: none;
+}
+.role summary svg {
+  transition: rotate 0.45s var(--glide);
+}
+.role[data-on] summary svg {
+  rotate: 135deg;
+}
+
+/* A card catches the light, in the colour of its app, where the pointer is. */
+.lit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lit::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(17rem circle at var(--mx) var(--my), color-mix(in srgb, var(--glow) 20%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.live[data-live] {
+  position: relative;
+}
+.live[data-live]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live 2.8s ease-out infinite;
+}
+@keyframes live {
+  from {
+    opacity: 0.55;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* index.css stills the elements themselves; this is for what is drawn before and after them. */
+@media (prefers-reduced-motion: reduce) {
+  .site ::before,
+  .site ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- from page to page ---------------------------------------------------- */
+
+html:has(.site)::view-transition {
+  background: hsl(210 12% 93.3%);
+}
+html.dark:has(.site)::view-transition {
+  background: hsl(216 14% 7%);
+}
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.75, 0.15, 1);
+}
+::view-transition-old(root) {
+  animation: page-out 0.2s ease-out both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.5s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+/* The next app comes in from the side it is on. */
+[data-way] {
+  --from: 2.5rem;
+}
+[data-way="back"] {
+  --from: -2.5rem;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--from, 0rem) * -0.6));
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+  }
+}
+/* The bar at the top stays where it is. */
+html:not([data-opening]) .site > header {
+  view-transition-name: bar;
+}
+::view-transition-group(app) {
+  z-index: 1;
+}
+::view-transition-old(app),
+::view-transition-new(app) {
+  object-fit: contain;
+  overflow: visible;
+}
+/* A change of theme is uncovered by an opening circle (openFrom in lib/go.ts). */
+[data-opening]::view-transition-old(root),
+[data-opening]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

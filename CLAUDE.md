@@ -6,12 +6,15 @@ Personal site for Renjith Rajendran Viswalekshmi, served at the root user-site U
 ## Stack
 - React 18 + Vite + TypeScript, Tailwind (`darkMode: "class"`, HSL CSS-var tokens),
   framer-motion, react-router-dom.
-- Fonts: **Sora** (display — name/titles, `font-display`), **Inter** (body/sans),
-  **Geist Mono** (meta labels/dates). All self-hosted via `@fontsource*` (no CDN).
-- Routes: `/` (Home, résumé-driven), `/apps` (every product in detail, one at a time;
-  the address picks it, as in `/apps#kinetiq`) and `/sightglass` (standalone product page for the
-  Sightglass desktop app). `/cadence` 301s to `/sightglass` — the page was shared at the
-  old URL before the app was renamed, so that path has to keep resolving.
+- Two looks, kept apart. The portfolio (`/`, `/apps`, `/apps/<slug>`) is white porcelain and
+  glass, charcoal and dark glass in the dark theme, set in **Hanken Grotesk**. Its colours and
+  materials are in `src/site.css`, all under `.site` (`components/site/Shell.tsx` puts that
+  class on). `/sightglass` has its own: **Sora**, **Inter** and **Geist Mono**, with the tokens
+  in `src/index.css`. Fonts are self-hosted via `@fontsource*` (no CDN).
+- Routes: `/` (the apps as icons, with the résumé below), `/apps` (every app in one glass, or
+  as a list), `/apps/<slug>` (everything about one app) and `/sightglass` (standalone product
+  page for the Sightglass desktop app). Two old addresses have to keep resolving because they
+  were shared: `/cadence` goes to `/sightglass`, and `/apps#kinetiq` to `/apps/kinetiq`.
 - Downloads come from `github.com/rvren/cadence-releases`. That repo name is **frozen**:
   installed copies already poll it, so renaming it would break auto-update for everyone
   running the app. The product is Sightglass; the release bucket keeps its old name.
@@ -19,9 +22,9 @@ Personal site for Renjith Rajendran Viswalekshmi, served at the root user-site U
 ## Deployment
 - Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) builds and publishes
   `dist/` to GitHub Pages. Node 22.
-- `npm run build` copies `index.html` → `dist/404.html` so client-side routes (e.g.
-  `/sightglass`) resolve on direct hits / refreshes (SPA fallback). It also copies it to
-  `dist/apps.html`, so `/apps` is served with a 200 instead of the fallback's 404 status.
+- GitHub Pages does not know the client-side routes, so `scripts/pages.ts` (a Vite plugin)
+  writes a copy of `index.html` for `/apps` and for each app at build time, each with its own
+  title and description for link previews, and `404.html` for everything else.
 
 ## Conventions
 
@@ -41,21 +44,29 @@ and described a Pomodoro timer two rewrites after it had become a ten-screen pro
 the app changes, update that file — do not edit counts inline in the page.
 
 ### Home page content is sourced too
-- Products (cards on `/`) live in `src/data/projects.ts`, each taken from that product's own
-  repo README and brand folder; icons are copies in `public/products/`. plinth's repo is
-  private, so its card links to an email, not the repo.
-- The detail on `/apps` (problems solved, highlights, facts, screens) lives in
-  `src/data/apps.ts`, keyed by the product's name and stamped with the commit it was read
-  at. A product without an entry there stays on the home shelf and off `/apps`.
-  Its `look` holds the product's colours on that page; check a new set for 4.5:1 contrast.
-  `appOrder` in the same file sets the order.
+- Motion on the portfolio: mark what should come up as it is scrolled to with `data-rise`, and a
+  number that counts up with `data-count` (`src/lib/motion.ts`). Changes of page, view and theme
+  go through `src/lib/go.ts`, which uses view transitions where the browser has them. Rows that
+  open are `components/site/Fold.tsx`. All of it is off for a reader who asked for less motion.
+- Products live in `src/data/projects.ts`, each taken from that product's own repo README and
+  brand folder; icon files are copies in `public/products/`. plinth's repo is private, so its
+  page links to an email, not the repo.
+- The detail on an app's page (problems solved, highlights, facts, screens) lives in
+  `src/data/apps.ts`, keyed by the product's name and stamped with the commit it was read at.
+  A product without an entry there still gets a page, with what `projects.ts` says about it.
+- **Adding an app:** an entry in `projects.ts` is enough. Then, as they are ready: its place in
+  `appOrder` and its detail in `apps.ts`, and its mark in `components/site/marks.tsx` (without
+  one, its icon file shows in the glass).
+- The home page never grows past two rows of four. Up to eight apps are all there; past that it
+  shows the first seven of `appOrder` and a lens with the rest, which opens `/apps`. To see the
+  site with more apps, run the dev server and open `/?apps=24` (stand-ins, never in a build).
 - Screens are real captures of the app filled with sample data, never of anyone's own data,
   and the page says so under each app (`shotNote`). They live in `public/apps/<slug>/` as
   WebP: `name.webp` at 2400 px wide (16:10) and `name-sm.webp` at half that; phone screens
   are 960 and 480 px wide (390:844). plinth is private: show only what its public site shows.
 - `public/resume.pdf` is the downloadable résumé; `src/data/resume.ts` is reconciled
   against it. Replace the PDF and update that file together.
-- "Building now" on the shelf comes from `src/data/activity.json`, a snapshot of each
+- "Building now" on an app's page comes from `src/data/activity.json`, a snapshot of each
   product's commits (several repos are private, so the static site cannot ask GitHub).
   The deploy workflow refreshes it on every push and once a day (cron), using the
   `ACTIVITY_TOKEN` secret (fine-grained, read-only Contents + Metadata on the product

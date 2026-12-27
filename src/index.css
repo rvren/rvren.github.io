@@ -1,3 +1,4 @@
+@import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/sora";
 @import "@fontsource/geist-mono/400.css";
@@ -30,7 +31,7 @@
   }
 
   .dark {
-    /* Ink — near-black ground, bone type (the home page's dot field reads this) */
+    /* Ink — near-black ground, bone type */
     --background: 45 8% 3.5%;
     --foreground: 43 24% 90%;
     --card: 48 5% 8.5%;
@@ -152,28 +153,5 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* On /apps, a screen dims and draws back a little as it is swiped out of the
-   middle. The scroll itself drives it, so it follows the finger. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .stage-slide {
-      animation: stage-slide linear both;
-      animation-timeline: view(inline);
-    }
-  }
-}
-@keyframes stage-slide {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: scale(0.92);
-  }
-  42%,
-  58% {
-    opacity: 1;
-    transform: none;
   }
 }

@@ -25,7 +25,7 @@ export function Mark({ app, className }: { app: App; className?: string }) {
 }
 
 /**
- * An app as a glass set in porcelain. With `peek`, its first screen shows through
+ * An app as a glass set in porcelain. With `peek`, one of its screens shows through
  * the glass when the reader points at it. `data-app` is how a page change finds the
  * icon to carry over (see lib/go.ts).
  */
@@ -40,7 +40,7 @@ export function AppIcon({
   peek?: boolean;
 }) {
   const [ready, setReady] = useState(false);
-  const shot = app.detail?.shots[0];
+  const shot = app.detail?.shots[app.detail.glass ?? 0];
   return (
     <span data-app={app.slug} className={cn("lens", className)} style={hueOf(app)}>
       <span className="pane">

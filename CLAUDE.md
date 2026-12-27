@@ -48,6 +48,13 @@ the app changes, update that file — do not edit counts inline in the page.
   in `public/logos`, matched by name in `src/data/logos.ts`. Use only a tool's real logo, from an
   openly licensed set (add it to `LICENSES.txt` there); a tool without one stays a word. The apps
   shown for a tool are those with it in their `tags` (`src/data/tools.ts`).
+- Long pages have a floating menu (`components/site/Sections.tsx`). Its sections need an `id` and
+  `scroll-mt-24`; do not repeat them in the bar at the top.
+- What a page says in threes and fours is a soft tile (`components/site/Tile.tsx`): a pale field
+  of the app's own colour with one flat drawing in it, and the words below. The drawings are in
+  `components/art`, made from the parts in `kit.tsx` and in its colours only, so they follow the
+  app and the theme. One for each of an app's `useCases`, in the same order; without them the
+  app's mark is shown. A drawing says what its text says, and no number the text does not.
 - Email opens a panel (`components/site/Email.tsx`), as a bare `mailto:` link does nothing for a
   reader without a mail app. Use it for every address.
 - Motion on the portfolio: mark what should come up as it is scrolled to with `data-rise`, and a
@@ -63,7 +70,8 @@ the app changes, update that file — do not edit counts inline in the page.
 - **Adding an app:** an entry in `projects.ts` is enough. Then, as they are ready: its place in
   `appOrder` and its detail in `apps.ts`, and its mark in `components/site/marks.tsx` (without
   one, its icon file shows in the glass).
-- The home page never grows past two rows of four. Up to eight apps are all there; past that it
+- The home page never grows past two rows of four. Up to eight apps are all there, and while there
+  are fewer the place after the last is marked out for the next one (`home/Next.tsx`); past that it
   shows the first seven of `appOrder` and a lens with the rest, which opens `/apps`. To see the
   site with more apps, run the dev server and open `/?apps=24` (stand-ins, never in a build).
 - Screens are real captures of the app filled with sample data, never of anyone's own data,

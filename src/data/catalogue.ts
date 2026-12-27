@@ -23,7 +23,7 @@ export const findApp = (slug?: string) => apps.find((a) => a.slug === slug);
  * The home page is always two rows of four. Up to eight apps fill it; past that,
  * the last place is a lens that holds all the rest.
  */
-const PLACES = 8;
+export const PLACES = 8;
 export const front = apps.length > PLACES ? apps.slice(0, PLACES - 1) : apps;
 export const rest = apps.slice(front.length);
 

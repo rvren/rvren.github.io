@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
+import { appOrder } from "../src/data/apps";
 import { products, slugOf } from "../src/data/projects";
 import { profile } from "../src/data/resume";
 
@@ -42,7 +43,8 @@ export function pages(): Plugin {
       };
 
       writeFileSync(join(out, "404.html"), home);
-      write("apps", page(`Apps · ${profile.name}`, products.map((p) => p.name).join(", ")));
+      const names = new Set([...appOrder, ...products.map((p) => p.name)]);
+      write("apps", page(`Apps · ${profile.name}`, [...names].join(", ")));
       for (const p of products) {
         write(`apps/${slugOf(p.name)}`, page(`${p.name} · ${profile.name}`, `${p.tagline} ${p.description}`));
       }

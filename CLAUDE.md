@@ -70,6 +70,8 @@ the app changes, update that file — do not edit counts inline in the page.
   are 960 and 480 px wide (390:844). plinth is private: show only what its public site shows.
 - `public/resume.pdf` is the downloadable résumé; `src/data/resume.ts` is reconciled
   against it. Replace the PDF and update that file together.
+- The Rafay role is the UI only. Say that the team builds the UI of a product, never that it
+  builds the product, there and in the descriptions in `index.html`.
 - "Building now" on an app's page comes from `src/data/activity.json`, a snapshot of each
   product's commits (several repos are private, so the static site cannot ask GitHub).
   The deploy workflow refreshes it on every push and once a day (cron), using the

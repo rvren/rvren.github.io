@@ -1,11 +1,13 @@
 // Sourced from public/resume.pdf (Renjith_Viswalekshmi_Resume.pdf, Dec 2026). When the
 // résumé changes, replace the PDF and reconcile this file against it.
+// At Rafay the role is the UI only: say what the team does for a product's UI, never that
+// it builds the product. The PDF is looser about this than the site should be.
 
 export const profile = {
   name: "Renjith Rajendran Viswalekshmi",
   shortName: "Renjith Rajendran",
   title: "Builder · Maker · Tinkerer",
-  subtitle: "Engineering Manager · Zero-to-One Product Teams · AI/LLM Products",
+  subtitle: "Engineering Manager, Frontend",
   location: "Sunnyvale, CA",
   email: "rv.renjith2@gmail.com",
   linkedin: "https://linkedin.com/in/rvrenjith",
@@ -23,16 +25,16 @@ export const contact = [
 export const line = "I build things. It is what I like to do most.";
 
 export const dayJob =
-  "At Rafay Systems I lead the team building AI infrastructure and LLM products.";
+  "At Rafay Systems I lead the UI team for its AI infrastructure and LLM products.";
 
 export const highlights: { stat: string; label: string }[] = [
   {
     stat: "182%",
-    label: "ARR growth, with the console at its center",
+    label: "company ARR growth, while my team built the console’s UI",
   },
-  { stat: "35,000", label: "tests in the monorepo, from none" },
+  { stat: "35,000", label: "tests in the UI monorepo, from none" },
   { stat: "98%", label: "line coverage on core workspaces" },
-  { stat: "7", label: "engineers across the US and India" },
+  { stat: "7", label: "engineers on the UI team, in the US and India" },
 ];
 
 export type Role = {
@@ -50,11 +52,11 @@ export const experience: Role[] = [
     location: "Sunnyvale, CA",
     period: "Sep 2023 — Present",
     bullets: [
-      "Manage 7 engineers across Sunnyvale and Bengaluru; hired 5, promoted 2, and built a team of generalists who move between product, platform and AI tooling as priorities shift.",
-      "Led the team through Rafay’s shift into GPU PaaS and AI infrastructure — the product at the center of the company’s 182% ARR growth, demoed at NVIDIA GTC and the India AI Summit.",
-      "Lead the UI team for Rafay’s LLM token router: model routing rules, guardrails, and token usage and cost views, from early concept to release.",
-      "Prototyped early AI bets and productized the ones that proved out — a sandbox that turns plain-English requirements into reviewable PRs for 6–8 PMs, designers and support engineers, plus a Test Console and an MCP server.",
-      "Took the monorepo from no runnable tests to nearly 25,000 and 98% line coverage on core workspaces in under 6 weeks, and to 35,000 since, orchestrating parallel AI coding agents under enforced guardrails.",
+      "Manage the UI team, 7 engineers across Sunnyvale and Bengaluru; hired 5 and promoted 2. The team moves between product features, the test platform and AI tooling as priorities shift.",
+      "Led the UI team through Rafay’s shift into GPU PaaS and AI infrastructure. We build the console UI of its GPU PaaS, which was demoed at NVIDIA GTC and the India AI Summit; the company’s ARR grew 182%.",
+      "Lead the UI of Rafay’s LLM token router, from early concept to release: the screens for model routing rules, guardrails, and token usage and cost.",
+      "Prototyped internal AI tools and shipped the ones that proved out — a sandbox that turns plain-English requirements into reviewable PRs for 6–8 PMs, designers and support engineers, plus a Test Console and an MCP server.",
+      "Took the UI monorepo from no runnable tests to nearly 25,000 and 98% line coverage on core workspaces in under 6 weeks, and to 35,000 since, orchestrating parallel AI coding agents under enforced guardrails.",
       "Drove a React + Tailwind + shadcn/ui design system on Radix primitives that replaced Material UI on every Rafay product surface, and led the TypeScript migration.",
     ],
   },
@@ -64,7 +66,7 @@ export const experience: Role[] = [
     location: "Bengaluru, India",
     period: "Oct 2021 — Sep 2023",
     bullets: [
-      "Led 5 frontend engineers; shipped four products from zero: Environment Manager, Cost Management, Service Mesh and Network Policy.",
+      "Led 5 frontend engineers who built the UI of four products from zero: Environment Manager, Cost Management, Service Mesh and Network Policy.",
       "Created Rafay’s first design system on Material UI v5 and introduced Cypress as the first E2E framework.",
       "Improved performance by cutting bundle size, fixing re-render issues and caching expensive computations with React hooks.",
     ],
@@ -181,7 +183,6 @@ export const skills: { group: string; items: string[] }[] = [
       "Transformers.js",
       "Embeddings",
       "Agent orchestration",
-      "LLM token routing",
       "Guardrails",
     ],
   },

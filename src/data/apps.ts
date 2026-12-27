@@ -321,7 +321,7 @@ export const appDetails: Record<string, AppDetail> = {
     kind: "Mac app",
     ground: "#1B2B52",
     highlights: [
-      "Reads nine browsers, from Chrome, Safari and Firefox to Arc and Vivaldi.",
+      "Reads your browsing history from nine browsers, including Chrome, Safari, Firefox and Edge.",
       "An attention score out of 100, built from focus, depth, balance and consistency.",
       "The next step on Today comes from fixed rules, not an AI model.",
       "Calendar, GitHub, Jira, Slack and Claude connect only if you ask.",
@@ -372,7 +372,7 @@ export const appDetails: Record<string, AppDetail> = {
     ],
     facts: [
       { label: "Runs on", value: "macOS, Apple silicon and Intel" },
-      { label: "Browsers", value: "Nine, read from a local copy" },
+      { label: "Browsers", value: "Chrome, Safari, Firefox, Edge, Brave, Arc, Opera, Vivaldi and Chromium" },
       {
         label: "Your data",
         value: "Stored and analysed on your Mac. By default only anonymous usage counts leave it",

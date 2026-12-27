@@ -482,9 +482,6 @@ html.dark:has(.site) body {
   .group:hover > .thumb img {
     scale: 1.04;
   }
-  .tile:hover .lift {
-    translate: 0 -7px;
-  }
   .role summary:hover::before {
     transform: none;
   }
@@ -563,7 +560,7 @@ html.dark:has(.site) body {
   pointer-events: auto;
 }
 
-/* ---- soft tiles, and the flat drawings in them ---------------------------- */
+/* ---- the drawings: small things of porcelain and coloured glass -------------- */
 
 .tile,
 .soft,
@@ -572,60 +569,160 @@ html.dark:has(.site) body {
   --hue: var(--ink, #2456d2);
   --pale: var(--glow, #8ab1ff);
 }
-.art {
-  --t: color-mix(in srgb, var(--pale) 25%, #fff);
-  --d1: var(--hue);
-  --d2: color-mix(in srgb, var(--pale) 82%, var(--hue));
-  --d3: color-mix(in srgb, var(--pale) 52%, #fff);
-  --deep: color-mix(in srgb, var(--hue) 45%, #0c1118);
-  --line: var(--deep);
-  --paper: #fff;
-  --mute: #dbe1e8;
-  --on: #fff;
-  --cast: color-mix(in srgb, var(--hue) 15%, transparent);
-  --sun: #fbbf3f;
-  --leaf: #2b9d66;
-  --coral: #f0694b;
-  overflow: hidden;
-  border-radius: 1.75rem;
-  background: var(--t);
+.stand {
+  --hi: #fff;
+  --lo: #dbe0e5;
+  --mid: #fdfdfe;
+  --rim: hsl(var(--foreground) / 0.1);
+  --shade: rgb(38 50 66 / 0.3);
+  --c1: color-mix(in srgb, var(--pale) 62%, var(--hue));
+  --c2: var(--hue);
+  --deep: hsl(var(--foreground) / 0.17);
+  --shallow: hsl(var(--foreground) / 0.03);
+  --groove: hsl(var(--foreground) / 0.1);
+  --etch: hsl(var(--foreground) / 0.2);
+  --face: #f7f8f9;
+  padding: 1.75rem 0 1.25rem;
+  perspective: 700px;
 }
-.dark .art {
-  --t: color-mix(in srgb, var(--pale) 15%, #10141a);
-  --d1: color-mix(in srgb, var(--pale) 88%, var(--hue));
-  --d2: color-mix(in srgb, var(--pale) 56%, #141920);
-  --d3: color-mix(in srgb, var(--pale) 30%, #1a2028);
-  --deep: #0a0d11;
-  --line: #dfe5eb;
-  --paper: #38424e;
-  --mute: #5c6979;
-  --on: #0f141a;
-  --cast: rgb(0 0 0 / 0.3);
+.dark .stand {
+  --hi: #3b434e;
+  --lo: #1f242b;
+  --mid: #2f353e;
+  --rim: hsl(var(--foreground) / 0.07);
+  --shade: rgb(0 0 0 / 0.62);
+  --deep: rgb(0 0 0 / 0.62);
+  --shallow: rgb(0 0 0 / 0.24);
+  --groove: rgb(0 0 0 / 0.36);
+  --etch: hsl(var(--foreground) / 0.26);
+  --face: #14181d;
 }
 .drawing {
   display: block;
-  width: 100%;
+  width: min(72%, 15rem);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.7s var(--glide);
 }
-/* Its parts pop in, one after the other, once the tile is scrolled to. */
-.part {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.4s, scale 0.75s cubic-bezier(0.3, 1.45, 0.5, 1);
-  transition-delay: calc(var(--i) * 80ms + 180ms);
+.po-clay {
+  filter: drop-shadow(-4px -5px 6px var(--light)) drop-shadow(5px 9px 9px var(--shade));
 }
-[data-waiting] .part {
-  opacity: 0;
-  scale: 0.72;
+.po-clay[data-over] {
+  filter: drop-shadow(4px 7px 7px rgb(0 0 0 / 0.26));
 }
-.lift {
-  transition: translate 0.55s var(--glide);
+.po-clay > path:first-child {
+  fill: var(--body);
+  stroke: var(--rim);
 }
-.sweep {
+.po-clay > path[data-line] {
+  fill: none;
+  stroke: var(--mid);
+}
+.po-glass {
+  filter: drop-shadow(0 7px 7px color-mix(in srgb, var(--hue) 36%, transparent));
+}
+.po-glass > path:first-child {
+  fill: var(--colour);
+  stroke: var(--edge);
+}
+.po-glass > path[data-line],
+.po-arc {
+  fill: none;
+  stroke: var(--colour);
+}
+.po-glass > path[data-soft] {
+  stroke: var(--colour);
+}
+.po-glass[data-deep] > path {
+  --colour: color-mix(in srgb, var(--hue) 74%, #000);
+}
+.po-glass[data-pale] {
+  filter: none;
+}
+.po-glass[data-pale] > path {
+  fill: color-mix(in srgb, var(--pale) 42%, transparent);
+  stroke: color-mix(in srgb, var(--hue) 30%, transparent);
+  stroke-width: 1.5;
+}
+.po-arc {
+  stroke-width: 24;
+  stroke-linecap: butt;
   stroke-dasharray: 98 100;
-  transition: stroke-dasharray 1.3s var(--glide) 0.25s;
+  transition: stroke-dasharray 1.4s var(--glide) 0.45s;
 }
-[data-waiting] .sweep {
+[data-waiting] .po-arc {
   stroke-dasharray: 0 100;
+}
+.po-dip {
+  fill: var(--dip);
+}
+.po-dip[data-line] {
+  fill: none;
+  stroke: var(--groove);
+}
+.po-etch {
+  stroke: var(--etch);
+}
+.po-ink {
+  stroke: hsl(var(--foreground) / 0.72);
+}
+.po-cut {
+  stroke: #fff;
+}
+.po-fill {
+  fill: #fff;
+}
+.po-dot {
+  fill: var(--hue);
+}
+.dark .po-dot {
+  fill: var(--pale);
+}
+.po-face {
+  fill: var(--face);
+  stroke: var(--groove);
+  stroke-width: 2;
+}
+.po-screen {
+  fill: #0c0f13;
+}
+.po-live {
+  stroke: var(--pale);
+  stroke-width: 7.5;
+}
+.po-live .po-fill {
+  fill: var(--pale);
+  stroke: none;
+}
+.po-heat {
+  fill: color-mix(in srgb, var(--pale) 26%, transparent);
+}
+.po-text {
+  fill: hsl(var(--foreground) / 0.82);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.po-text[data-on="glass"] {
+  fill: #fff;
+}
+/* The parts are set down one after the other, once the drawing is scrolled to. */
+.piece {
+  transition: opacity 0.5s, translate 0.85s var(--glide);
+  transition-delay: calc(var(--i) * 75ms + 120ms);
+}
+[data-waiting] .piece {
+  opacity: 0;
+  translate: 0 -20px;
+}
+
+/* A drawing turns a little towards the pointer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stand:hover .drawing {
+    transform: rotateX(calc(var(--ty, 0) * -13deg)) rotateY(calc(var(--tx, 0) * 15deg));
+    transition-duration: 0.35s;
+  }
 }
 
 .solid {

@@ -1,108 +1,121 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 
 /**
- * The parts the flat drawings are made of. A drawing is 400 by 264 and takes its
- * colours from the tile it is in (`.art` in site.css): d1 to d3 are the app's own
- * colour from deep to pale, and sun, leaf and coral are for the one thing to notice.
+ * The parts the drawings are made of: the same porcelain and coloured glass as the icons.
+ * Clay stands up from the page and Glass has the app's own colour. A Dip is pressed into
+ * the porcelain, an Etch is a line cut in it, and a Cut is a mark on glass. A drawing is
+ * 400 by 264. `i` is a part's turn when the parts are set down, one after the other.
  */
-export const c = {
-  d1: "var(--d1)",
-  d2: "var(--d2)",
-  d3: "var(--d3)",
-  paper: "var(--paper)",
-  mute: "var(--mute)",
-  cast: "var(--cast)",
-  on: "var(--on)",
-  deep: "var(--deep)",
-  line: "var(--line)",
-  sun: "var(--sun)",
-  leaf: "var(--leaf)",
-  coral: "var(--coral)",
+const turn = (i: number) => ({ "--i": i }) as CSSProperties;
+
+type Part = {
+  d: string;
+  i?: number;
+  /** Draw the path itself, this thick, and not what is inside it. */
+  line?: number;
+  children?: ReactNode;
 };
 
-/** A part that pops in on its turn. With `lift`, it also moves when the tile is pointed at. */
-export const Part = ({ i = 0, lift, children }: { i?: number; lift?: boolean; children: ReactNode }) => (
-  <g className="part" style={{ "--i": i } as CSSProperties}>
-    {lift ? <g className="lift">{children}</g> : children}
+/** `over` is for a part that lies on glass: it throws a shadow there, and no light. */
+export const Clay = ({ d, i = 0, line, over, children }: Part & { over?: boolean }) => (
+  <g className="piece po-clay" data-over={over || undefined} style={turn(i)}>
+    <path d={d} data-line={line ? "" : undefined} strokeWidth={line} />
+    {children}
   </g>
 );
 
-type Box = { x: number; y: number; w: number; h: number; r?: number };
-
-export const Card = ({ x, y, w, h, r = 12, fill = c.paper, children }: Box & { fill?: string; children?: ReactNode }) => (
-  <>
-    <rect x={x} y={y + 7} width={w} height={h} rx={r} fill={c.cast} />
-    <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} />
+/** `pale` is thin glass that lets the porcelain through, `deep` is in the shade; `soft` rounds sharp corners. */
+export const Glass = ({ d, i = 0, line, soft, pale, deep, children }: Part & { soft?: number; pale?: boolean; deep?: boolean }) => (
+  <g className="piece po-glass" data-pale={pale || undefined} data-deep={deep || undefined} style={turn(i)}>
+    <path d={d} data-line={line ? "" : undefined} data-soft={soft ? "" : undefined} strokeWidth={line ?? soft} />
     {children}
+  </g>
+);
+
+export const Dip = ({ d, line }: { d: string; line?: number }) => (
+  <path d={d} className="po-dip" data-line={line ? "" : undefined} strokeWidth={line} />
+);
+export const Etch = ({ d, line = 7 }: { d: string; line?: number }) => <path d={d} className="po-etch" strokeWidth={line} />;
+export const Cut = ({ d, line = 7 }: { d: string; line?: number }) => <path d={d} className="po-cut" strokeWidth={line} />;
+
+export const Text = ({ x, y, size, on, children }: { x: number; y: number; size: number; on?: "glass"; children: ReactNode }) => (
+  <text x={x} y={y} textAnchor="middle" fontSize={size} className="po-text" data-on={on}>
+    {children}
+  </text>
+);
+
+/** Where a drawing starts, so that its left edge is over the start of the words below it. */
+export const From = ({ x, children }: { x: number; children: ReactNode }) => <g transform={`translate(${-x} 0)`}>{children}</g>;
+
+/* ---- paths ---- */
+
+const n = (v: number) => +v.toFixed(1);
+/** A point `r` from x, y; 0 is up and 90 is right. */
+export const polar = (x: number, y: number, r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return `${n(x + Math.cos(a) * r)} ${n(y + Math.sin(a) * r)}`;
+};
+export const arc = (x: number, y: number, r: number, from: number, to: number) =>
+  `M${polar(x, y, r, from)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${polar(x, y, r, to)}`;
+export const ring = (x: number, y: number, r: number) => `M${x} ${n(y - r)}a${r} ${r} 0 1 1-.01 0Z`;
+export const box = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1-${r} ${r}H${x + r}a${r} ${r} 0 0 1-${r}-${r}V${y + r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+export const poly = (...points: string[]) => `M${points.join("L")}Z`;
+/** Lines of writing, by their widths. */
+export const words = (x: number, y: number, widths: number[], gap = 18) => widths.map((w, k) => `M${x} ${y + k * gap}h${w}`).join("");
+/** A speech bubble whose tail is under its left or its right end. */
+export const bubble = (x: number, y: number, w: number, h: number, r: number, side: "left" | "right") => {
+  const right = `H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1-${r} ${r}`;
+  const foot = side === "left" ? `H${x + r + 24}l-18 17c-4 4-9 2-9-4v-13` : `v13c0 6-5 8-9 4l-18-17`;
+  return `M${x + r} ${y}${right}${foot}H${x + r}a${r} ${r} 0 0 1-${r}-${r}V${y + r}a${r} ${r} 0 0 1 ${r}-${r}Z`;
+};
+
+const signs = {
+  check: (x: number, y: number, s: number) => `M${n(x - 8 * s)} ${n(y + 0.5 * s)}l${n(5.5 * s)} ${n(5.5 * s)} ${n(10.5 * s)}-${n(11.5 * s)}`,
+  bang: (x: number, y: number, s: number) => `M${x} ${n(y - 9 * s)}v${n(9.5 * s)}M${x} ${n(y + 8.5 * s)}v.1`,
+  ask: (x: number, y: number, s: number) =>
+    `M${n(x - 5 * s)} ${n(y - 4 * s)}c0-${n(6 * s)} ${n(10 * s)}-${n(6 * s)} ${n(10 * s)} 0 0 ${n(4 * s)}-${n(5 * s)} ${n(3.5 * s)}-${n(5 * s)} ${n(7 * s)}M${x} ${n(y + 9 * s)}v.1`,
+};
+/** A round sign with its mark cut in it, of glass or of porcelain. */
+export const Sign = ({ x, y, r, kind, i = 0, of: Of = Glass }: { x: number; y: number; r: number; kind: keyof typeof signs; i?: number; of?: typeof Glass | typeof Clay }) => (
+  <Of d={ring(x, y, r)} i={i}>
+    <path d={signs[kind](x, y, r / 17)} className={Of === Glass ? "po-cut" : "po-ink"} strokeWidth={n(r * 0.19)} />
+  </Of>
+);
+
+/** Somebody: a porcelain body and a head of glass. */
+export const Person = ({ x, y, s = 1, i = 0 }: { x: number; y: number; s?: number; i?: number }) => (
+  <>
+    <Clay
+      i={i}
+      d={`M${n(x - 26 * s)} ${n(y + 38 * s)}v-${n(6 * s)}a${n(26 * s)} ${n(26 * s)} 0 0 1 ${n(52 * s)} 0v${n(6 * s)}a${n(8 * s)} ${n(8 * s)} 0 0 1-${n(8 * s)} ${n(8 * s)}H${n(x - 18 * s)}a${n(8 * s)} ${n(8 * s)} 0 0 1-${n(8 * s)}-${n(8 * s)}Z`}
+    />
+    <Glass i={i + 1} d={ring(x, n(y - 15 * s), n(17 * s))} />
   </>
 );
 
-export const Window = ({ fill, bar = c.mute, ...box }: Box & { fill?: string; bar?: string; children?: ReactNode }) => (
-  <Card {...box} fill={fill}>
-    {[0, 1, 2].map((k) => (
-      <circle key={k} cx={box.x + 15 + k * 11} cy={box.y + 14} r="3.4" fill={bar} />
-    ))}
-    {box.children}
-  </Card>
-);
-
-/** Lines of text, by their widths. */
-export const Lines = ({ x, y, w, gap = 15, h = 6.5, fill = c.mute }: { x: number; y: number; w: number[]; gap?: number; h?: number; fill?: string | string[] }) => (
-  <>
-    {w.map((width, i) => (
-      <rect key={i} x={x} y={y + i * gap} width={width} height={h} rx={h / 2} fill={Array.isArray(fill) ? fill[i] : fill} />
-    ))}
-  </>
-);
-
-const signs: Record<string, ReactNode> = {
-  check: <path d="M-5.2.4-1.6 4 5.4-3.8" />,
-  cross: <path d="M-4-4 4 4M4-4-4 4" />,
-  bang: <path d="M0-5.6V.8M0 5.2v.1" />,
-  ask: <path d="M-3.2-2.8C-3-6.6 3.4-6.6 3.2-2.6 3.1-.4 0-.4 0 1.8M0 5.6v.1" />,
-  play: <path d="M-2.6-4.4v8.8L4.6 0Z" fill="currentColor" />,
-};
-export const Sign = ({ x, y, r = 16, fill, kind, ink = "#fff" }: { x: number; y: number; r?: number; fill: string; kind: keyof typeof signs; ink?: string }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r={r} fill={fill} />
-    <g transform={`scale(${r / 11})`} fill="none" stroke="currentColor" color={ink} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      {signs[kind]}
-    </g>
-  </g>
-);
-
-export const Person = ({ x, y, s = 1, fill = c.d1 }: { x: number; y: number; s?: number; fill?: string }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} fill={fill}>
-    <circle cy="-13" r="11" />
-    <path d="M-20 20a20 18 0 0 1 40 0Z" strokeLinejoin="round" />
-  </g>
-);
-
-/** A dotted way from one thing to the next. */
-export const Way = ({ d, color = c.d1 }: { d: string; color?: string }) => (
-  <path d={d} fill="none" stroke={color} strokeWidth="4" strokeLinecap="round" strokeDasharray="0.1 10" />
-);
-
-/** Two lines of work that meet again. */
-export const Branch = ({ x, y, s = 1, color = c.d1, end = c.leaf }: { x: number; y: number; s?: number; color?: string; end?: string }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={color} strokeWidth="6" strokeLinecap="round">
-    <path d="M-15-16V18M15-14C15 6-15 0-15 14" />
-    <circle cx="-15" cy="-20" r="8" fill={color} stroke="none" />
-    <circle cx="15" cy="-20" r="8" fill={color} stroke="none" />
-    <circle cx="-15" cy="22" r="9" fill={end} stroke="none" />
-  </g>
-);
-
-export const Star = ({ x, y, s = 1, fill = c.sun }: { x: number; y: number; s?: number; fill?: string }) => (
-  <path transform={`translate(${x} ${y}) scale(${s})`} d="M0-12C1.6-3.6 3.6-1.6 12 0 3.6 1.6 1.6 3.6 0 12-1.6 3.6-3.6 1.6-12 0-3.6-1.6-1.6-3.6 0-12Z" fill={fill} />
-);
-
-export const Dot = ({ x, y, r = 5, fill = c.d2 }: { x: number; y: number; r?: number; fill?: string }) => (
-  <circle cx={x} cy={y} r={r} fill={fill} />
-);
-
-export const Drawing = ({ children }: { children: ReactNode }) => (
-  <svg viewBox="0 0 400 264" aria-hidden className="drawing">
-    {children}
-  </svg>
-);
+export function Drawing({ children }: { children: ReactNode }) {
+  const id = `po${useId().replace(/:/g, "")}`;
+  const paint = Object.fromEntries(["body", "colour", "dip", "edge"].map((k) => [`--${k}`, `url(#${id}${k})`]));
+  return (
+    <svg viewBox="0 0 400 264" aria-hidden className="drawing" style={paint as CSSProperties}>
+      <linearGradient id={`${id}body`} x2=".7" y2="1">
+        <stop stopColor="var(--hi)" />
+        <stop offset="1" stopColor="var(--lo)" />
+      </linearGradient>
+      <linearGradient id={`${id}colour`} gradientUnits="userSpaceOnUse" x1="110" y1="10" x2="250" y2="250">
+        <stop stopColor="var(--c1)" />
+        <stop offset="1" stopColor="var(--c2)" />
+      </linearGradient>
+      <linearGradient id={`${id}dip`} x1=".1" x2=".6" y2="1">
+        <stop stopColor="var(--deep)" />
+        <stop offset="1" stopColor="var(--shallow)" />
+      </linearGradient>
+      <linearGradient id={`${id}edge`} x2=".5" y2="1">
+        <stop stopColor="#fff" stopOpacity=".75" />
+        <stop offset=".6" stopColor="#fff" stopOpacity=".08" />
+      </linearGradient>
+      {children}
+    </svg>
+  );
+}

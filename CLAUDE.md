@@ -50,11 +50,13 @@ the app changes, update that file — do not edit counts inline in the page.
   shown for a tool are those with it in their `tags` (`src/data/tools.ts`).
 - Long pages have a floating menu (`components/site/Sections.tsx`). Its sections need an `id` and
   `scroll-mt-24`; do not repeat them in the bar at the top.
-- What a page says in threes and fours is a soft tile (`components/site/Tile.tsx`): a pale field
-  of the app's own colour with one flat drawing in it, and the words below. The drawings are in
-  `components/art`, made from the parts in `kit.tsx` and in its colours only, so they follow the
-  app and the theme. One for each of an app's `useCases`, in the same order; without them the
-  app's mark is shown. A drawing says what its text says, and no number the text does not.
+- What a page says in threes and fours gets a drawing each (`components/site/Tile.tsx`): a small
+  thing of the icons' porcelain and of glass in the app's own colour, on the bare page, and the
+  words below. The drawings are in `components/art`, made from the parts in `kit.tsx` (`Clay`,
+  `Glass`, `Dip`, `Etch`, `Cut`) and in their colours only, so they follow the app and the theme.
+  One for each of an app's `useCases`, in the same order; without them the app's mark is shown.
+  Start each with `<From x>`, its left edge, so that it lines up with its words. A drawing says
+  what its text says, and no number the text does not. Keep the glass for what the text is about.
 - Email opens a panel (`components/site/Email.tsx`), as a bare `mailto:` link does nothing for a
   reader without a mail app. Use it for every address.
 - Motion on the portfolio: mark what should come up as it is scrolled to with `data-rise`, and a

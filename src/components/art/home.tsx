@@ -1,124 +1,79 @@
-import type { ReactNode } from "react";
-import { c, Card, Dot, Part, Person, Sign, Star, Window } from "./kit";
+import type { CSSProperties, ReactNode } from "react";
+import { box, bubble, Clay, Dip, Etch, From, Glass, Person, polar, ring, Text } from "./kit";
 
-const line = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const star = `M${Array.from({ length: 10 }, (_, k) => polar(200, 158, k % 2 ? 20 : 42, k * 36)).join("L")}Z`;
 
 /** The drawings of the home page. */
 export const home: Record<string, ReactNode> = {
   // The last column is 2.82 times the first: growth of 182%.
   growth: (
-    <>
-      {[50, 66, 88, 112, 141].map((h, i) => (
-        <Part key={h} i={i}>
-          <rect x={88 + i * 46} y={220 - h} width="34" height={h} rx="9" fill={[c.d3, c.d3, c.d2, c.d2, c.d1][i]} />
-        </Part>
+    <From x={66}>
+      {[58, 76, 102, 130].map((h, i) => (
+        <Clay key={h} i={i} d={box(66 + i * 56, 226 - h, 44, h, 17)} />
       ))}
-      <Part i={5} lift>
-        <path d="M92 134C150 126 200 104 246 52M248 78l2-31-30 6" {...line} stroke={c.sun} strokeWidth="9" />
-      </Part>
-    </>
+      <Glass i={5} d={box(290, 62, 44, 164, 17)} />
+    </From>
   ),
   tests: (
-    <>
-      <Part>
-        <Window x={84} y={36} w={232} h={188} r={16} />
-      </Part>
-      {Array.from({ length: 15 }, (_, k) => (
-        <Part key={k} i={k * 0.5 + 1} lift={k === 7}>
-          <Sign x={118 + (k % 5) * 41} y={90 + Math.floor(k / 5) * 47} r={15} fill={k === 7 ? c.leaf : [c.d1, c.d2][(k + Math.floor(k / 5)) % 2]} kind="check" ink={k === 7 ? "#fff" : c.on} />
-        </Part>
+    <From x={92}>
+      <Clay d={box(92, 28, 216, 208, 40)} />
+      {Array.from({ length: 20 }, (_, k) => (
+        <Dip key={k} d={ring(128 + (k % 5) * 36, 72 + Math.floor(k / 5) * 40, 10)} />
       ))}
-    </>
+      <Glass i={3} line={27} d="M142 130 186 174 278 76" />
+    </From>
   ),
   coverage: (
-    <>
-      <circle cx="200" cy="139" r="92" fill={c.cast} />
-      <circle cx="200" cy="132" r="92" fill={c.paper} />
-      <circle cx="200" cy="132" r="66" fill="none" stroke={c.d3} strokeWidth="22" />
-      <circle cx="200" cy="132" r="66" fill="none" stroke={c.d1} strokeWidth="22" pathLength="100" className="sweep" transform="rotate(-90 200 132)" />
-      <Part i={4} lift>
-        <Sign x={200} y={132} r={27} fill={c.leaf} kind="check" />
-      </Part>
-      <Star x={318} y={64} />
-      <Dot x={86} y={196} r={6} />
-    </>
+    <From x={92}>
+      <Clay d={ring(200, 132, 108)} />
+      <Dip line={30} d={ring(200, 132, 77)} />
+      <g className="piece po-glass" style={{ "--i": 2 } as CSSProperties}>
+        <circle cx="200" cy="132" r="77" pathLength="100" transform="rotate(-90 200 132)" className="po-arc" />
+      </g>
+      <Clay i={3} d={ring(200, 132, 40)} />
+    </From>
   ),
   team: (
-    <>
-      {[
-        [140, 104, c.d2],
-        [200, 92, c.d1],
-        [260, 104, c.d2],
-        [104, 176, c.d1],
-        [168, 184, c.sun],
-        [232, 184, c.d1],
-        [296, 176, c.d2],
-      ].map(([x, y, fill], i) => (
-        <Part key={i} i={i} lift={i === 4}>
-          <circle cx={x} cy={y as number} r="35" fill={c.paper} />
-          <Person x={x as number} y={(y as number) + 4} s={1.02} fill={fill as string} />
-        </Part>
+    <From x={51}>
+      {[[80, 72], [160, 72], [240, 72], [320, 72], [120, 184], [200, 184], [280, 184]].map(([x, y], i) => (
+        <Person key={x} x={x} y={y} s={1.12} i={i} />
       ))}
-    </>
+    </From>
   ),
   medal: (
-    <>
-      <path d="M150 24h44l22 78-36 14ZM250 24h-44l-22 78 36 14Z" fill={c.d1} />
-      <path d="M150 24h22l26 84-18 8Z" fill={c.d2} />
-      <path d="M250 24h-22l-26 84 18 8Z" fill={c.d2} />
-      <Part i={1} lift>
-        <circle cx="200" cy="169" r="62" fill={c.cast} />
-        <circle cx="200" cy="162" r="62" fill={c.sun} />
-        <circle cx="200" cy="162" r="46" fill="none" stroke="#fff" strokeWidth="4" opacity=".6" />
-        <path d="m200 130 9.800 19.800 21.800 3.200-15.800 15.400 3.700 21.700L200 179.900l-19.500 10.200 3.700-21.700L168.400 153l21.800-3.200Z" fill="#fff" />
-      </Part>
-      <Star x={302} y={94} fill={c.d2} />
-      <Dot x={104} y={128} r={7} />
-      <Dot x={300} y={206} r={5} fill={c.d1} />
-    </>
+    <From x={114}>
+      <Glass i={0} soft={6} d="M132 18H172L212 96 180 112Z" />
+      <Glass i={1} soft={6} d="M268 18H228L188 96 220 112Z" />
+      <Clay i={2} over d={ring(200, 158, 86)} />
+      <Dip line={7} d={ring(200, 158, 67)} />
+      <Glass i={4} soft={12} d={star} />
+    </From>
   ),
   // The first letter in each: English, Hindi, Malayalam, French.
   languages: (
-    <>
-      {[
-        [70, 40, c.d1, "A", c.on, 1],
-        [208, 58, c.paper, "अ", c.d1, -1],
-        [88, 136, c.paper, "അ", c.d1, 1],
-        [222, 152, c.d2, "É", c.deep, -1],
-      ].map(([x, y, fill, letter, ink, side], i) => {
-        const [bx, by] = [x as number, y as number];
-        const tail = side === 1 ? `M${bx + 20} ${by + 66}v22l26-24Z` : `M${bx + 88} ${by + 66}v22l-26-24Z`;
-        return (
-          <Part key={i} i={i} lift={i === 1}>
-            <g fill={c.cast} transform="translate(0 6)">
-              <rect x={bx} y={by} width="108" height="72" rx="24" />
-              <path d={tail} />
-            </g>
-            <g fill={fill as string}>
-              <rect x={bx} y={by} width="108" height="72" rx="24" />
-              <path d={tail} />
-            </g>
-            <text x={bx + 54} y={by + 50} textAnchor="middle" fontSize="38" fontWeight="600" fill={ink as string}>
-              {letter}
-            </text>
-          </Part>
-        );
-      })}
-    </>
+    <From x={58}>
+      <Glass i={0} d={bubble(58, 22, 126, 86, 28, "left")}>
+        <Text x={121} y={82} size={48} on="glass">A</Text>
+      </Glass>
+      <Clay i={1} d={bubble(216, 34, 126, 86, 28, "right")}>
+        <Text x={279} y={93} size={46}>अ</Text>
+      </Clay>
+      <Clay i={2} d={bubble(58, 142, 126, 86, 28, "left")}>
+        <Text x={121} y={200} size={44}>അ</Text>
+      </Clay>
+      <Glass i={3} d={bubble(216, 154, 126, 86, 28, "right")}>
+        <Text x={279} y={214} size={48} on="glass">É</Text>
+      </Glass>
+    </From>
   ),
   letter: (
-    <>
-      <Part>
-        <Card x={92} y={84} w={188} h={132} r={18} />
-        <path d="m100 96 72 58a22 22 0 0 0 28 0l72-58" {...line} stroke={c.d2} strokeWidth="8" />
-      </Part>
-      <path d="M252 122C276 126 292 116 300 98" {...line} stroke={c.d1} strokeWidth="4" strokeDasharray=".1 10" />
-      <Part i={2} lift>
-        <path d="M250 58 340 30 306 112 290 78Z" fill={c.d1} />
-        <path d="M340 30 290 78 294 100 306 112Z" fill={c.d2} />
-      </Part>
-      <Dot x={112} y={50} r={7} />
-      <Star x={330} y={176} s={0.9} />
-    </>
+    <From x={62}>
+      <Clay d={box(62, 88, 216, 150, 28)}>
+        <Etch line={6} d="M82 220 134 176M258 220 206 176" />
+      </Clay>
+      <Clay i={1} d="M90 88H250C268 88 280 98 270 110L188 176Q170 190 152 176L70 110C60 98 72 88 90 88Z" />
+      <Glass i={4} soft={10} d="M352 24 236 62 286 90Z" />
+      <Glass i={5} soft={10} deep d="M352 24 286 90 312 142Z" />
+    </From>
   ),
 };

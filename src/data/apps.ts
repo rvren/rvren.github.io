@@ -46,11 +46,11 @@ export type AppDetail = {
  * that is missing here comes after the rest.
  */
 export const appOrder = [
-  "Apogee",
-  "Kinetiq",
-  "Windtunnel",
-  "plinth",
   "Sightglass",
+  "Kinetiq",
+  "plinth",
+  "Windtunnel",
+  "Apogee",
   "BuildBoard",
   "OpenHub",
 ];

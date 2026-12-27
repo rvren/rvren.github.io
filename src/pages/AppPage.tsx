@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { AppIcon, hueOf } from "@/components/site/AppIcon";
 import { AppLink } from "@/components/site/AppLink";
+import { Email } from "@/components/site/Email";
 import { Screens } from "@/components/site/Screens";
 import { heading, outline, quiet, round, Shell, wide } from "@/components/site/Shell";
 import { Status } from "@/components/site/Status";
@@ -198,6 +199,10 @@ function Action({ link, slug, main }: { link: ProductLink; slug: string; main: b
     ),
   };
   if (link.internal) return <Link to={link.href} {...props} />;
+  if (link.href.startsWith("mailto:")) {
+    const { "data-testid": testId, ...rest } = props;
+    return <Email href={link.href} testId={testId} place="left-0 top-full mt-2 origin-top-left" {...rest} />;
+  }
   return (
     <a
       href={link.href}

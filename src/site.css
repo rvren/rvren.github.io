@@ -410,6 +410,20 @@ html.dark:has(.site) body {
   scale: 0.95;
 }
 
+/* What opens beside a button. */
+.ways {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.95;
+  box-shadow: 0 0.5rem 2.2rem -0.6rem var(--shade), 0 0 0 1px hsl(var(--border));
+  transition: opacity 0.2s, scale 0.35s var(--glide), visibility 0.2s;
+}
+.ways[data-open] {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+}
+
 /* An arrow leans the way it goes, and a line is drawn under a link. */
 .site svg[data-go] {
   transition: translate 0.4s var(--glide);
@@ -432,7 +446,7 @@ html.dark:has(.site) body {
   :hover > svg[data-go="down"] {
     translate: 0 2px;
   }
-  a:hover > .drawn {
+  :is(a, button):hover > .drawn {
     background-size: 100% 1px;
   }
   .group:hover > .thumb img {

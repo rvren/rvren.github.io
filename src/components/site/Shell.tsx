@@ -6,6 +6,7 @@ import { useArrival } from "@/lib/motion";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { AppLink } from "./AppLink";
+import { Email } from "./Email";
 
 /** The width of every page, and its margins. */
 export const wide = "mx-auto w-full max-w-[71rem] px-5 sm:px-8";
@@ -17,18 +18,19 @@ export const outline =
 export const round =
   "press grid h-11 w-11 shrink-0 place-items-center rounded-full border border-foreground/20 hover:border-foreground";
 
-function ContactLinks({ className }: { className: string }) {
-  return contact.map((c) => (
-    <a
-      key={c.label}
-      href={c.href}
-      target={c.href.startsWith("http") ? "_blank" : undefined}
-      rel="noreferrer"
-      className={cn(quiet, className)}
-    >
-      <span className="drawn">{c.label}</span>
-    </a>
-  ));
+function ContactLinks({ className, place }: { className: string; place: string }) {
+  return contact.map((c) => {
+    const label = <span className="drawn">{c.label}</span>;
+    return c.href.startsWith("mailto:") ? (
+      <Email key={c.label} href={c.href} place={place} className={cn(quiet, className)}>
+        {label}
+      </Email>
+    ) : (
+      <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className={cn(quiet, className)}>
+        {label}
+      </a>
+    );
+  });
 }
 
 function ThemeSwitch() {
@@ -73,7 +75,7 @@ export function Shell({ home, children }: { home?: boolean; children: ReactNode 
                 <span className="drawn">Experience</span>
               </a>
             )}
-            <ContactLinks className="flex h-11 items-center px-3" />
+            <ContactLinks place="right-0 top-full origin-top-right" className="flex h-11 items-center px-3" />
           </div>
           <a
             href={profile.resumeUrl}
@@ -92,7 +94,10 @@ export function Shell({ home, children }: { home?: boolean; children: ReactNode 
         <div className="flex flex-wrap items-center justify-between gap-x-8 border-t border-border pt-3">
           <span className="py-3">© 2026 {profile.name}</span>
           <span className="-mx-3 flex">
-            <ContactLinks className="flex h-11 items-center px-3" />
+            <ContactLinks
+              place="bottom-full left-3 origin-bottom-left sm:left-auto sm:right-0 sm:origin-bottom-right"
+              className="flex h-11 items-center px-3"
+            />
           </span>
         </div>
       </footer>

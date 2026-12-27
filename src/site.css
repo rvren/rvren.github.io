@@ -452,8 +452,8 @@ html.dark:has(.site) body {
   .group:hover > .thumb img {
     scale: 1.04;
   }
-  .lit:hover::before {
-    opacity: 1;
+  .tile:hover .lift {
+    translate: 0 -7px;
   }
   .role summary:hover::before {
     transform: none;
@@ -533,20 +533,171 @@ html.dark:has(.site) body {
   pointer-events: auto;
 }
 
-/* A card catches the light, in the colour of its app, where the pointer is. */
-.lit {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* ---- soft tiles, and the flat drawings in them ---------------------------- */
+
+.tile,
+.soft,
+.solid,
+.linked {
+  --hue: var(--ink, #2456d2);
+  --pale: var(--glow, #8ab1ff);
 }
-.lit::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(17rem circle at var(--mx) var(--my), color-mix(in srgb, var(--glow) 20%, transparent), transparent);
+.art {
+  --t: color-mix(in srgb, var(--pale) 25%, #fff);
+  --d1: var(--hue);
+  --d2: color-mix(in srgb, var(--pale) 82%, var(--hue));
+  --d3: color-mix(in srgb, var(--pale) 52%, #fff);
+  --deep: color-mix(in srgb, var(--hue) 45%, #0c1118);
+  --line: var(--deep);
+  --paper: #fff;
+  --mute: #dbe1e8;
+  --on: #fff;
+  --cast: color-mix(in srgb, var(--hue) 15%, transparent);
+  --sun: #fbbf3f;
+  --leaf: #2b9d66;
+  --coral: #f0694b;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--t);
+}
+.dark .art {
+  --t: color-mix(in srgb, var(--pale) 15%, #10141a);
+  --d1: color-mix(in srgb, var(--pale) 88%, var(--hue));
+  --d2: color-mix(in srgb, var(--pale) 56%, #141920);
+  --d3: color-mix(in srgb, var(--pale) 30%, #1a2028);
+  --deep: #0a0d11;
+  --line: #dfe5eb;
+  --paper: #38424e;
+  --mute: #5c6979;
+  --on: #0f141a;
+  --cast: rgb(0 0 0 / 0.3);
+}
+.drawing {
+  display: block;
+  width: 100%;
+}
+/* Its parts pop in, one after the other, once the tile is scrolled to. */
+.part {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.4s, scale 0.75s cubic-bezier(0.3, 1.45, 0.5, 1);
+  transition-delay: calc(var(--i) * 80ms + 180ms);
+}
+[data-waiting] .part {
   opacity: 0;
-  transition: opacity 0.5s;
+  scale: 0.72;
+}
+.lift {
+  transition: translate 0.55s var(--glide);
+}
+.sweep {
+  stroke-dasharray: 98 100;
+  transition: stroke-dasharray 1.3s var(--glide) 0.25s;
+}
+[data-waiting] .sweep {
+  stroke-dasharray: 0 100;
+}
+
+.solid {
+  background: color-mix(in srgb, var(--hue) 80%, #000);
+  color: #fff;
+}
+.solid:hover {
+  background: color-mix(in srgb, var(--hue) 66%, #000);
+}
+.dark .solid {
+  background: var(--pale);
+  color: #0d1116;
+}
+.dark .solid:hover {
+  background: color-mix(in srgb, var(--pale) 80%, #fff);
+}
+.soft {
+  background: hsl(var(--foreground) / 0.075);
+}
+.soft:hover {
+  background: hsl(var(--foreground) / 0.13);
+}
+.linked {
+  color: color-mix(in srgb, var(--hue) 92%, #000);
+}
+.dark .linked {
+  color: var(--pale);
+}
+/* The way to all the apps: a wall of blocks that is rebuilt as an arrow. */
+.build {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.blocks {
+  position: relative;
+  width: 27px;
+  height: 27px;
+}
+.blocks i {
+  /* From the wall, which is 20px wide in the middle, to the arrow. */
+  --to: calc(var(--ax) * 5.5px - var(--wx) * 7.5px - 3.5px) calc(var(--ay) * 5.5px - var(--wy) * 7.5px - 3.5px);
+  position: absolute;
+  left: calc(var(--wx) * 7.5px + 3.5px);
+  top: calc(var(--wy) * 7.5px + 3.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  --own: var(--glow);
+  background: var(--own);
+  transition: translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), background-color 0.4s;
+  transition-delay: calc(var(--i) * 18ms);
+}
+.dark .blocks i {
+  --own: var(--ink);
+}
+.site .blocks i[data-next] {
+  --own: currentColor;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.site .build:focus-visible .blocks i {
+  translate: var(--to);
+  background: var(--own);
+}
+[data-waiting] .blocks i {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .site .build:hover .blocks i {
+    translate: var(--to);
+    background: var(--own);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :not([data-waiting]) > .build .blocks i {
+    animation: land 0.5s cubic-bezier(0.3, 1.2, 0.5, 1) calc(0.35s + var(--i) * 85ms) backwards;
+  }
+}
+/* A finger cannot point, so there the wall becomes the arrow by itself, once. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :not([data-waiting]) > .build .blocks i {
+    animation: land 0.5s cubic-bezier(0.3, 1.2, 0.5, 1) calc(0.35s + var(--i) * 85ms) backwards,
+      rebuild 0.7s cubic-bezier(0.3, 1.35, 0.5, 1) calc(2.6s + var(--i) * 30ms) forwards;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+}
+@keyframes rebuild {
+  to {
+    translate: var(--to);
+    background: var(--own);
+  }
+}
+
+.sections {
+  border-radius: 99rem;
+  background: hsl(var(--card) / 0.86);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0.35rem 1.4rem -0.5rem var(--shade), 0 0 0 1px hsl(var(--border) / 0.7);
 }
 
 .live[data-live] {

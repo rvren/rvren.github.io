@@ -48,6 +48,13 @@ the app changes, update that file — do not edit counts inline in the page.
   in `public/logos`, matched by name in `src/data/logos.ts`. Use only a tool's real logo, from an
   openly licensed set (add it to `LICENSES.txt` there); a tool without one stays a word. The apps
   shown for a tool are those with it in their `tags` (`src/data/tools.ts`).
+- Long pages have a floating menu (`components/site/Sections.tsx`). Its sections need an `id` and
+  `scroll-mt-24`; do not repeat them in the bar at the top.
+- What a page says in threes and fours is a soft tile (`components/site/Tile.tsx`): a pale field
+  of the app's own colour with one flat drawing in it, and the words below. The drawings are in
+  `components/art`, made from the parts in `kit.tsx` and in its colours only, so they follow the
+  app and the theme. One for each of an app's `useCases`, in the same order; without them the
+  app's mark is shown. A drawing says what its text says, and no number the text does not.
 - Email opens a panel (`components/site/Email.tsx`), as a bare `mailto:` link does nothing for a
   reader without a mail app. Use it for every address.
 - Motion on the portfolio: mark what should come up as it is scrolled to with `data-rise`, and a

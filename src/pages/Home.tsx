@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Blocks } from "@/components/home/Blocks";
 import { Work } from "@/components/home/Work";
 import { AppIcon } from "@/components/site/AppIcon";
 import { AppLink } from "@/components/site/AppLink";
@@ -45,6 +46,14 @@ export default function Home() {
             <Say className="mt-4 min-h-[3rem] max-w-[23rem] text-[1.05rem] leading-snug text-muted-foreground">
               {say}
             </Say>
+            <AppLink
+              to="/apps"
+              data-testid="see-all"
+              className="press build mt-4 inline-flex h-12 items-center gap-3.5 rounded-full pl-5 pr-6 text-[0.95rem] font-medium"
+            >
+              <Blocks />
+              See everything I’ve built
+            </AppLink>
           </div>
 
           <ul

@@ -1,12 +1,15 @@
-import type { PointerEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { AppIcon, hueOf } from "@/components/site/AppIcon";
+import { art } from "@/components/art/apps";
+import { AppIcon, hueOf, Mark } from "@/components/site/AppIcon";
 import { AppLink } from "@/components/site/AppLink";
 import { Email } from "@/components/site/Email";
 import { Screens } from "@/components/site/Screens";
+import { Sections } from "@/components/site/Sections";
 import { heading, outline, quiet, round, Shell, wide } from "@/components/site/Shell";
 import { Status } from "@/components/site/Status";
+import { Tile } from "@/components/site/Tile";
 import { apps, findApp, type App } from "@/data/catalogue";
 import type { ProductLink } from "@/data/projects";
 import type { Way } from "@/lib/go";
@@ -14,6 +17,13 @@ import { useTitle } from "@/lib/title";
 import { cn } from "@/lib/utils";
 
 const SHOWN = 6;
+const parts = [
+  { id: "screens", label: "Screens" },
+  { id: "solves", label: "What it solves" },
+  { id: "works", label: "How it works" },
+  { id: "know", label: "Good to know" },
+  { id: "more", label: "More" },
+];
 
 /** Everything about one app. What it does not have yet is left out, so a new one can start small. */
 export default function AppPage() {
@@ -61,7 +71,7 @@ function Page({ app }: { app: App }) {
           <div>
             <p data-rise className="text-pretty leading-relaxed">{product.description}</p>
             {product.links.length > 0 && (
-              <div data-rise className="mt-5 flex flex-wrap gap-2.5">
+              <div data-rise style={hueOf(app)} className="mt-5 flex flex-wrap gap-2.5">
                 {product.links.map((l, i) => (
                   <Action key={l.label} link={l} slug={app.slug} main={i === 0} />
                 ))}
@@ -74,19 +84,34 @@ function Page({ app }: { app: App }) {
           </div>
         </header>
 
-        {detail && <Screens name={product.name} detail={detail} />}
+        {detail && <Sections items={parts} />}
+        {detail && (
+          <div id="screens" className="scroll-mt-24 pt-6">
+            <Screens name={product.name} detail={detail} />
+          </div>
+        )}
 
         <div className="mt-24 space-y-24">
           {detail && (
-            <section>
+            <section id="solves" className="scroll-mt-24">
               <h2 data-rise className={heading}>What it solves</h2>
-              <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
-                {detail.useCases.map((u) => (
-                  <li key={u.problem} data-rise onPointerMove={shine} style={hueOf(app)} className="lit rounded-[1.4rem] bg-card p-6 pb-7 lg:p-7">
-                    <h3 className="text-balance text-[1.1rem] font-medium leading-snug tracking-[-0.012em]">
-                      {u.problem}
-                    </h3>
-                    <p className="mt-3 text-pretty text-[0.95rem] leading-relaxed text-muted-foreground">{u.answer}</p>
+              <ul className="mt-7 grid gap-x-8 gap-y-12 md:grid-cols-3">
+                {detail.useCases.map((u, i) => (
+                  <li key={u.problem} data-rise>
+                    <Tile
+                      // An app without drawings yet has its mark there.
+                      art={
+                        art[product.name]?.[i] ?? (
+                          <svg x="110" y="42" width="180" height="180">
+                            <Mark app={app} />
+                          </svg>
+                        )
+                      }
+                      hue={hueOf(app)}
+                      title={u.problem}
+                    >
+                      <p className="mt-3 text-pretty text-[0.97rem] leading-relaxed text-muted-foreground">{u.answer}</p>
+                    </Tile>
                   </li>
                 ))}
               </ul>
@@ -94,11 +119,11 @@ function Page({ app }: { app: App }) {
           )}
 
           {detail && (
-            <section>
+            <section id="works" className="scroll-mt-24">
               <h2 data-rise className={heading}>How it works</h2>
-              <ul className="mt-6 grid gap-x-14 border-b border-border md:grid-cols-2">
+              <ul className="mt-7 grid gap-3 md:grid-cols-2">
                 {detail.highlights.map((h) => (
-                  <li key={h} data-rise className="text-pretty border-t border-border py-4 leading-relaxed">
+                  <li key={h} data-rise className="text-pretty rounded-[1.6rem] bg-card px-7 py-6 leading-relaxed">
                     {h}
                   </li>
                 ))}
@@ -107,7 +132,7 @@ function Page({ app }: { app: App }) {
           )}
 
           {facts.length > 0 && (
-            <section className="grid gap-x-14 gap-y-5 md:grid-cols-[1fr_2fr]">
+            <section id="know" className="grid scroll-mt-24 gap-x-14 gap-y-5 md:grid-cols-[1fr_2fr]">
               <h2 data-rise className={heading}>Good to know</h2>
               <dl className="border-b border-border">
                 {facts.map((f) => (
@@ -120,11 +145,11 @@ function Page({ app }: { app: App }) {
             </section>
           )}
 
-          <section>
+          <section id="more" className="scroll-mt-24">
             <div data-rise className="flex items-center justify-between gap-5">
               <h2 className={heading}>More apps</h2>
               <AppLink to="/apps" data-testid="more-all" className={outline}>
-                All {apps.length} apps
+                All apps
               </AppLink>
             </div>
             <ul className="mt-8 grid grid-cols-3 gap-x-2 gap-y-8 sm:grid-cols-6">
@@ -147,13 +172,6 @@ function Page({ app }: { app: App }) {
       </main>
     </Shell>
   );
-}
-
-/** A card's light is where the pointer is. */
-function shine(e: PointerEvent<HTMLElement>) {
-  const { left, top } = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - top}px`);
 }
 
 function Beside({
@@ -189,7 +207,7 @@ function Action({ link, slug, main }: { link: ProductLink; slug: string; main: b
   const props = {
     "data-testid": `product-${slug}-${link.label}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     className: main
-      ? "press inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-[0.95rem] font-medium text-background hover:opacity-85"
+      ? "press solid inline-flex h-11 items-center gap-2 rounded-full px-6 text-[0.95rem] font-medium"
       : outline,
     children: (
       <>

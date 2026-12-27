@@ -27,14 +27,16 @@ export const line = "I build things. It is what I like to do most.";
 export const dayJob =
   "At Rafay Systems I lead the UI team for its AI infrastructure and LLM products.";
 
-export const highlights: { stat: string; label: string }[] = [
+/** `art` is its drawing, in components/art/home.tsx. */
+export const highlights: { stat: string; label: string; art: string }[] = [
   {
     stat: "182%",
     label: "company ARR growth, while my team built the console’s UI",
+    art: "growth",
   },
-  { stat: "35,000", label: "tests in the UI monorepo, from none" },
-  { stat: "98%", label: "line coverage on core workspaces" },
-  { stat: "7", label: "engineers on the UI team, in the US and India" },
+  { stat: "35,000", label: "tests in the UI monorepo, from none", art: "tests" },
+  { stat: "98%", label: "line coverage on core workspaces", art: "coverage" },
+  { stat: "7", label: "engineers on the UI team, in the US and India", art: "team" },
 ];
 
 export type Role = {

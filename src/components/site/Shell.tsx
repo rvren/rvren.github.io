@@ -14,9 +14,9 @@ export const wide = "mx-auto w-full max-w-[71rem] px-5 sm:px-8";
 export const heading = "text-balance text-[1.6rem] font-medium leading-[1.2] tracking-[-0.025em]";
 export const quiet = "text-muted-foreground transition-colors duration-300 hover:text-foreground";
 export const outline =
-  "press inline-flex h-11 items-center gap-2 rounded-full border border-foreground/20 px-[1.125rem] text-[0.9rem] font-medium hover:border-foreground";
+  "press soft inline-flex h-11 items-center gap-2 rounded-full px-5 text-[0.9rem] font-medium";
 export const round =
-  "press grid h-11 w-11 shrink-0 place-items-center rounded-full border border-foreground/20 hover:border-foreground";
+  "press soft grid h-11 w-11 shrink-0 place-items-center rounded-full";
 
 function ContactLinks({ className, place }: { className: string; place: string }) {
   return contact.map((c) => {
@@ -70,11 +70,6 @@ export function Shell({ home, children }: { home?: boolean; children: ReactNode 
         )}
         <nav aria-label="Main" className="flex items-center gap-2">
           <div className="hidden text-[0.9rem] md:flex">
-            {home && (
-              <a href="#experience" className={cn(quiet, "flex h-11 items-center px-3")}>
-                <span className="drawn">Experience</span>
-              </a>
-            )}
             <ContactLinks place="right-0 top-full origin-top-right" className="flex h-11 items-center px-3" />
           </div>
           <a

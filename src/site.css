@@ -161,6 +161,36 @@ html.dark:has(.site) body {
   transform: translateY(-6px);
 }
 
+/* All of them lit, one after the other, by the button to them. */
+@media (prefers-reduced-motion: no-preference) {
+  .apps[data-lit] :is(.lens, .peek, .mark) {
+    transition-delay: calc(var(--i) * 55ms);
+  }
+}
+.apps[data-lit] .lens {
+  transform: translateY(-6px);
+}
+.apps[data-lit] .peek[data-ready] {
+  opacity: 1;
+}
+.apps[data-lit] .peek[data-ready] ~ .mark {
+  opacity: 0;
+}
+
+.next {
+  width: var(--s);
+  height: var(--s);
+  overflow: visible;
+  fill: none;
+  stroke: hsl(var(--foreground) / 0.32);
+  stroke-width: 1.2;
+}
+.next .plus {
+  stroke: hsl(var(--foreground) / 0.55);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
 /* ---- the glass that holds every app --------------------------------------- */
 
 .field {

@@ -35,6 +35,8 @@ export type AppDetail = {
   highlights: string[];
   useCases: UseCase[];
   shots: Shot[];
+  /** Which of them shows through its icon, if not the first: one that reads well very small. */
+  glass?: number;
   facts: { label: string; value: string }[];
   /** What in the screens is sample data. */
   shotNote: string;
@@ -384,6 +386,7 @@ export const appDetails: Record<string, AppDetail> = {
 
   BuildBoard: {
     checkedAt: "buildboard @ 834d393 (0.1.76)",
+    glass: 2,
     kind: "Mac and web",
     ground: "#00A865",
     highlights: [

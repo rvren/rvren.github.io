@@ -70,7 +70,8 @@ the app changes, update that file — do not edit counts inline in the page.
 - **Adding an app:** an entry in `projects.ts` is enough. Then, as they are ready: its place in
   `appOrder` and its detail in `apps.ts`, and its mark in `components/site/marks.tsx` (without
   one, its icon file shows in the glass).
-- The home page never grows past two rows of four. Up to eight apps are all there; past that it
+- The home page never grows past two rows of four. Up to eight apps are all there, and while there
+  are fewer the place after the last is marked out for the next one (`home/Next.tsx`); past that it
   shows the first seven of `appOrder` and a lens with the rest, which opens `/apps`. To see the
   site with more apps, run the dev server and open `/?apps=24` (stand-ins, never in a build).
 - Screens are real captures of the app filled with sample data, never of anyone's own data,

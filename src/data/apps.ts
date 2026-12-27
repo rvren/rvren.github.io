@@ -1,5 +1,5 @@
 /**
- * The /apps page: what each product is for, the problems it solves, and its
+ * Each product's own page: what it is for, the problems it solves, and its
  * screens. Name, tagline, description, tags and links come from projects.ts;
  * this file adds the detail, keyed by the product's name.
  *
@@ -26,19 +26,12 @@ export type UseCase = {
   answer: string;
 };
 
-/**
- * The app's colours on /apps. `ground` is the panel behind its screens, with
- * `ink` for the words on it; `light` and `dark` colour its name in each theme.
- * Words need 4.5:1 on what they stand on, so check a new set before using it.
- */
-export type AppLook = { ground: string; ink: string; light: string; dark: string };
-
 export type AppDetail = {
-  slug: string;
   checkedAt: string;
   /** What sort of thing it is, in two or three words. */
   kind: string;
-  look: AppLook;
+  /** The app's own colour, for the panel its screens stand on. */
+  ground: string;
   highlights: string[];
   useCases: UseCase[];
   shots: Shot[];
@@ -47,11 +40,15 @@ export type AppDetail = {
   shotNote: string;
 };
 
-/** The order on /apps. An app that is missing here comes after the rest. */
+/**
+ * The order everywhere. Once there are more than eight apps the home page has room
+ * for the first seven, so a new app belongs near the top to be seen there. An app
+ * that is missing here comes after the rest.
+ */
 export const appOrder = [
+  "Apogee",
   "Kinetiq",
   "Windtunnel",
-  "Apogee",
   "plinth",
   "Sightglass",
   "BuildBoard",
@@ -60,10 +57,9 @@ export const appOrder = [
 
 export const appDetails: Record<string, AppDetail> = {
   Windtunnel: {
-    slug: "windtunnel",
     checkedAt: "windtunnel @ ea1ae09",
     kind: "Open source",
-    look: { ground: "#6B4DF2", ink: "#FFFFFF", light: "#5B3FE0", dark: "#A897FF" },
+    ground: "#6B4DF2",
     highlights: [
       "Five agents: an everyday user, an attacker, an outage tester, a load tester and a product reviewer.",
       "They dispute each other's findings, and a judge merges, ranks or rejects them.",
@@ -124,10 +120,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   plinth: {
-    slug: "plinth",
     checkedAt: "plinth @ a6da6cf",
     kind: "Private beta",
-    look: { ground: "#CFC4FF", ink: "#1A1233", light: "#6D4FC4", dark: "#CFC4FF" },
+    ground: "#CFC4FF",
     highlights: [
       "Five steps: connect a repository, see the application mapped, install the SDK, decide, ship.",
       "Recommendations come from statistics, not an AI model, and show their margin of error.",
@@ -183,10 +178,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   Apogee: {
-    slug: "apogee",
     checkedAt: "apogee @ 1d9d262",
     kind: "Browser game",
-    look: { ground: "#FF7A3D", ink: "#1C0A02", light: "#C2410C", dark: "#FF8A52" },
+    ground: "#FF7A3D",
     highlights: [
       "Orbit, flip, pull apart and cut open every rocket, with a person at its foot for scale.",
       "The flagships are modelled by hand from published dimensions. The rest are generated from theirs, and say so.",
@@ -247,10 +241,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   Kinetiq: {
-    slug: "kinetiq",
     checkedAt: "kinetiq @ a3a0c9f",
     kind: "Web app",
-    look: { ground: "#5BE38C", ink: "#08170E", light: "#0B7A3E", dark: "#5BE38C" },
+    ground: "#5BE38C",
     highlights: [
       "The camera recognises 25 movements, and the library covers 321 exercises to log by hand.",
       "Trainers and members see every time on their own clock, with the other person's beside it.",
@@ -324,10 +317,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   Sightglass: {
-    slug: "sightglass",
     checkedAt: "history-lens @ c12c7e0 (0.3.197)",
     kind: "Mac app",
-    look: { ground: "#1B2B52", ink: "#F3F7FF", light: "#2F5BB8", dark: "#8FB4FF" },
+    ground: "#1B2B52",
     highlights: [
       "Reads nine browsers, from Chrome, Safari and Firefox to Arc and Vivaldi.",
       "An attention score out of 100, built from focus, depth, balance and consistency.",
@@ -391,10 +383,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   BuildBoard: {
-    slug: "buildboard",
     checkedAt: "buildboard @ 834d393 (0.1.76)",
     kind: "Mac and web",
-    look: { ground: "#00A865", ink: "#03130B", light: "#007A49", dark: "#2BD08B" },
+    ground: "#00A865",
     highlights: [
       "The canvas and the exported code read the same design, so they cannot drift apart.",
       "Edit a component or a token once, and every screen that uses it follows.",
@@ -455,10 +446,9 @@ export const appDetails: Record<string, AppDetail> = {
   },
 
   OpenHub: {
-    slug: "openhub",
     checkedAt: "openhub @ db2e260 (0.1.0)",
     kind: "Mac app",
-    look: { ground: "#10301F", ink: "#EAFFF4", light: "#15704A", dark: "#5FE3A8" },
+    ground: "#10301F",
     highlights: [
       "Code, commits, issues and pull requests in one window, read from a database on your Mac.",
       "No GitHub account or token needed.",

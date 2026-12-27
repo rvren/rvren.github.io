@@ -14,18 +14,23 @@ export const profile = {
   resumeFileName: "Renjith_Viswalekshmi_Resume.pdf",
 };
 
-export const intro: string[] = [
-  "I build things. It is what I like to do most. For more than 14 years, I have made software that people use. I make products, developer tools and the systems that teams use to ship. The best part is always the same: a rough idea becomes a real thing.",
-  "At Rafay Systems I lead a team of generalists building AI infrastructure products: the GPU PaaS console at the center of the company’s 182% ARR growth, and the UI for its LLM token router. I’ve set company-wide frontend standards twice, took the monorepo from no runnable tests to nearly 25,000, and built an AI-native workflow that lets people outside the frontend team ship reviewed UI code.",
-  "Things I’ve made for the love of making them",
+export const contact = [
+  { label: "Email", href: `mailto:${profile.email}` },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "GitHub", href: profile.github },
 ];
+
+export const line = "I build things. It is what I like to do most.";
+
+export const dayJob =
+  "At Rafay Systems I lead the team building AI infrastructure and LLM products.";
 
 export const highlights: { stat: string; label: string }[] = [
   {
     stat: "182%",
     label: "ARR growth, with the console at its center",
   },
-  { stat: "~25,000", label: "tests, from none, in under 6 weeks" },
+  { stat: "35,000", label: "tests in the monorepo, from none" },
   { stat: "98%", label: "line coverage on core workspaces" },
   { stat: "7", label: "engineers across the US and India" },
 ];
@@ -49,7 +54,7 @@ export const experience: Role[] = [
       "Led the team through Rafay’s shift into GPU PaaS and AI infrastructure — the product at the center of the company’s 182% ARR growth, demoed at NVIDIA GTC and the India AI Summit.",
       "Lead the UI team for Rafay’s LLM token router: model routing rules, guardrails, and token usage and cost views, from early concept to release.",
       "Prototyped early AI bets and productized the ones that proved out — a sandbox that turns plain-English requirements into reviewable PRs for 6–8 PMs, designers and support engineers, plus a Test Console and an MCP server.",
-      "Took the monorepo from no runnable tests to nearly 25,000 and 98% line coverage on core workspaces in under 6 weeks, orchestrating parallel AI coding agents under enforced guardrails.",
+      "Took the monorepo from no runnable tests to nearly 25,000 and 98% line coverage on core workspaces in under 6 weeks, and to 35,000 since, orchestrating parallel AI coding agents under enforced guardrails.",
       "Drove a React + Tailwind + shadcn/ui design system on Radix primitives that replaced Material UI on every Rafay product surface, and led the TypeScript migration.",
     ],
   },

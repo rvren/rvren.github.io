@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
+import { Ring } from "@/components/home/Ring";
 import { Fold } from "@/components/site/Fold";
 import { heading, wide } from "@/components/site/Shell";
 import {
@@ -10,7 +11,6 @@ import {
   experience,
   highlights,
   languages,
-  skills,
 } from "@/data/resume";
 import { cn } from "@/lib/utils";
 
@@ -73,13 +73,7 @@ export function Work() {
 
       <section>
         <h2 data-rise className={heading}>What I work with</h2>
-        <div className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((s) => (
-            <Fact key={s.group} head={s.group}>
-              <p>{s.items.join(", ")}</p>
-            </Fact>
-          ))}
-        </div>
+        <Ring />
       </section>
 
       <section>

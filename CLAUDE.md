@@ -44,6 +44,10 @@ and described a Pomodoro timer two rewrites after it had become a ten-screen pro
 the app changes, update that file — do not edit counts inline in the page.
 
 ### Home page content is sourced too
+- The skills are a lens whose ring turns to a group (`components/home/Ring.tsx`). Their logos are
+  in `public/logos`, matched by name in `src/data/logos.ts`. Use only a tool's real logo, from an
+  openly licensed set (add it to `LICENSES.txt` there); a tool without one stays a word. The apps
+  shown for a tool are those with it in their `tags` (`src/data/tools.ts`).
 - Motion on the portfolio: mark what should come up as it is scrolled to with `data-rise`, and a
   number that counts up with `data-count` (`src/lib/motion.ts`). Changes of page, view and theme
   go through `src/lib/go.ts`, which uses view transitions where the browser has them. Rows that
